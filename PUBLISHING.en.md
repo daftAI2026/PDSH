@@ -249,6 +249,21 @@ Source, archive, or isolated Host success does not prove Desktop behavior.
 2. Use `verify-host.ts` with the target DSH's actual PluginManager, Typert Loader, and bundled PNPM in a fresh temporary profile owned by the current user. Bind installed version, runtime bytes, and source digests. Check one root row/Client, eight feature combinations, revision writes and restoration, disable, and re-enable. Do not disable `blockExoticSubdeps`, replace the resolver, or fabricate active state. This gate takes no pixels and does not replace Desktop UI testing.
 3. Record actual Desktop acceptance separately: the target artifact's theme, entries, search expansion/collapse, three feature switches, capture coverage/scale, retake, copy, directory selection/direct save, cancellation, and disable. Verify official-manager upgrades separately; experimental reinstall is not upgrade evidence. Ordinary feature switches need no restart. Package replacement follows the Host's explicit load/restart result and preserves unsaved work.
 
+## 0.5.23 Update Checks and Manual Recovery
+
+Use the live Typert descriptor for `listBundles` before updating.
+Pass no arguments for the old signature and `{ names: ['@daftai/pdsh'] }` for the new one.
+Stop on an unknown signature or inventory mismatch. Never try an install to probe a signature.
+Offer manual recovery on rate limiting, inventory failure, two consecutive source failures, or installation failure.
+This action only displays and copies an address, pinned to the commit when known.
+An older Client cannot display the new action. Use the official **Add Plugin** dialog.
+A failed hot activation can still change the installed version. Check it before restarting.
+This repair is authorized for main and v0.5.23 only.
+On Harness 0.3.0-rc.2, the 0.5.9 service is unavailable before the upgrade.
+Restart normally after replacing 0.5.20 in place. Hot activation is not guaranteed.
+Desktop interaction, native pixels, and physical Windows testing remain unverified.
+Isolated Host checks do not cover Desktop, native pixels, or a physical Windows machine.
+
 ## 0.5.21 Release Decision: Harness 0.3 Sidebar and Capture Service
 
 Address fixed-width strokes, clipped controls in the collapsed sidebar, and scrolling title masking tracked under [#8](https://github.com/daftAI2026/PDSH/issues/8).

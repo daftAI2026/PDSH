@@ -1,6 +1,6 @@
 /*
  * [INPUT]: Harness ui-theme 的语义色/圆角/字号，以及可卸载的原生 Input/Button/Switch/SettingsValueField/Tooltip/图标探针的实时计算参数。
- * [OUTPUT]: 提供遮挡、设置、CSS 锚定历史浮层、更新状态和相机布局。Host StateDot 独占 loading 绘制与动效。
+ * [OUTPUT]: 提供遮挡、设置、CSS 锚定历史浮层、更新状态、可选中的安装地址和相机布局。Host StateDot 独占 loading 绘制与动效。
  * [POS]: PDSH 的展示层；来源和使用处记录于 style-sources.json，卸载时整体移除。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -39,6 +39,7 @@ html.pdsh-capture-redact [data-pdsh-capture-redact="text"]::after {
 :is(.pdsh-identity-group, .pdsh-fields-group) > p:last-child { padding-bottom: var(--pdsh-section-inset); }
 .pdsh-update-badge, .pdsh-update-confirm { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--pdsh-field-gap); }
 .pdsh-update-trigger { flex: none; }
+.pdsh-update-address { display: block; overflow-wrap: anywhere; user-select: all; }
 /* +--- 裁去自身详情标题的字体留白，版本胶囊保留宿主排版 ---+ */
 @supports (text-box: trim-both cap alphabetic) {
   [data-pdsh-detail-heading] { text-box: trim-both cap alphabetic; }

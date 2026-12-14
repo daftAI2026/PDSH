@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 shared/components 的稳定/RC 配置身份与宿主 locale 字典协议；不读取或持久化独立语言偏好。
- * [OUTPUT]: 提供当前配置身份的 NS 与 zh/en 文案，覆盖本地/账号头像可用性、历史头像、模板恢复默认、设置、更新取消与安装结果；设置摘要按受支持平台描述功能。
+ * [OUTPUT]: 提供当前配置身份的 NS 与 zh/en 文案，覆盖本地/账号头像可用性、历史头像、模板恢复默认、设置、检查失败、手动更新与安装结果；设置摘要按受支持平台描述功能。
  * [POS]: PDSH 文案归属层；界面语言由 Harness 拥有，头像提示随账号状态变化，包元信息由 locale/*.json 离线提供。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -31,6 +31,11 @@ export const dictionaries = {
     updateTitle: '插件更新', installSourceHint: '从 GitHub 安装此版本。',
     installUpdate: '更新', 'update.cancel': '取消', 'update.retry': '重新检查',
     'update.available': '有可用更新',
+    'update.inventory': '无法读取插件版本', 'update.rateLimit': 'GitHub 限流，请稍后重试', 'update.checkFailed': '暂时无法检查更新',
+    'update.manual': '手动更新', 'update.copyAddress': '复制安装地址', 'update.close': '关闭',
+    'update.manualSteps': '在「插件 → 添加插件」中粘贴下方地址。无需先卸载。',
+    'update.verifyFirst': '请先核对已安装版本。如果版本已更新，请保存工作并重启 Harness，不要重复安装。',
+    'update.copied': '已复制安装地址', 'update.selectAddress': '请选中上方地址并手动复制。',
     'update.installing': '更新中…', 'update.installed': '宿主已应用版本', 'update.restart': '安装完成；请在合适时机重启 Harness，启用版本',
     'update.restartTitle': '更新已安装，需要重新启动 DSH', 'update.restartDescription': '请先保存未完成的工作，再退出并重新打开 DSH，使新版本的 Host 配置和截图接口生效。当前 DSH 未向插件提供一键重启接口。', 'update.later': '稍后重启',
     'update.installRetryTimeout': '连接 GitHub 再次超时，未完成更新。请检查网络后重试。',
@@ -72,6 +77,11 @@ export const dictionaries = {
     updateTitle: 'Plugin updates', installSourceHint: 'Install this version from GitHub.',
     installUpdate: 'Update', 'update.cancel': 'Cancel', 'update.retry': 'Check again',
     'update.available': 'Update available',
+    'update.inventory': 'Cannot read the installed version', 'update.rateLimit': 'GitHub rate limit reached. Try later.', 'update.checkFailed': 'Could not check for updates',
+    'update.manual': 'Update manually', 'update.copyAddress': 'Copy install address', 'update.close': 'Close',
+    'update.manualSteps': 'Paste this address in Plugins → Add Plugin. No need to uninstall first.',
+    'update.verifyFirst': 'Check the installed version first. If it has changed, save your work and restart Harness instead of installing again.',
+    'update.copied': 'Install address copied', 'update.selectAddress': 'Select the address above and copy it manually.',
     'update.installing': 'Updating…', 'update.installed': 'The host applied version', 'update.restart': 'Installed; restart Harness when convenient to activate version',
     'update.restartTitle': 'Update installed; restart DSH', 'update.restartDescription': 'Save unfinished work, then quit and reopen DSH to load the new Host configuration and capture interface. This DSH build does not expose one-click restart to plugins.', 'update.later': 'Restart later',
     'update.installRetryTimeout': 'GitHub connection timed out again. Update not completed; check your network and retry.',

@@ -26,7 +26,7 @@
 - `host-update-watch.test.ts`: 稳定版/RC SemVer 排序、alpha/nightly 忽略与固定基线；closed issue 去重、dry-run、API 失败闭锁和分页；不创建真实 issue。
 
 - `component-host.test.ts`: 生成唯一Config、root owner captureEnabled observer、当前 Loader 的配置迁移与 Mac/Windows 助手包内相对路径；新代码的单航班/结算另列专门合同，不冒充真实Loader或实机。
-- `client-injection.test.ts`: Cordis 真注册器与 ReactDOM portal 加载唯一生成 Client；两入口只追加既有 Bundle 的 UI 注册。旧 ready Host 缺少截图字段时身份/标题照常而相机撤回，完整 snapshot 可恢复；另验平台/Remote provider、旧桥隔离与 namespace 生命周期，不冒充实机像素验收。
+- `client-injection.test.ts`: Cordis 真注册器与 ReactDOM portal 加载唯一生成 Client；检查更新时只查自身包。两入口只追加既有 Bundle 的 UI 注册。旧 ready Host 缺少截图字段时身份/标题照常而相机撤回，完整 snapshot 可恢复；另验平台/Remote provider、旧桥隔离与 namespace 生命周期，不冒充实机像素验收。
 - `client.test.ts`: 生成 Client 的八组合、取消、回滚及设置不重复支持入口。真实 ReactDOM root/portal 接入模块表；删除旧定位 hook 桩，保留外点 hook 桩。会话相机追加 utilities，不覆盖 corner。内存编译真实组合根，验证同 proxy 握手世代；两个 mutant 须失败。spy 不证明像素、Host 或 Desktop。
 - `header-camera.test.ts`: 真实 JSX 与侧栏归属合同。两列包装层变化后仍跟随实际收起属性。验证歧义恢复、点击重读、忙碌与卸载；聊天增删不扫描全局锚点。控件桩不证明 Desktop 排版。
 - `capture-bootstrap.test.ts`: 副作用适配下的真实启动编排，拒绝身份/端口、ACK 失败、关闭 unknown 与取消，系统临时根内私有目录独占创建/分别归还，只读真实 macOS ps 路径格式；不操作真实 Main。
@@ -58,9 +58,9 @@
 - `client-runtime-fixture.ts`: 共享组合根内存加载器，功能边界显式设桩，不启动Host。
 - `update-runtime.test.ts`: 真实组合根更新阶段订阅与释放，不重复其它功能验收。
 - `update-cancel.test.ts`: requestId取消、注册抢跑、终态竞态、未知结果与限定重试合同；不代Desktop。
-- `updater.test.ts`: 首次清单等待卸载不安装、重试通知卸载围栏、第二次 PNPM 超时不误报 GitHub；稳定 tag、固定 Git 提交、官方 Remote 回包封套、显式安装、预检查超时最多重试一次与失败原因白名单；取消回包为独立终态；第四参 activation hook 仅以 `true` 确认升格 `restart-required`，false/throw 保留 restart，旧三参兼容且 dispose 拒绝迟到成功；安装失败保留目标版本，不假定 Manager 回滚磁盘清单，提示覆盖全部已知结果白名单。
-- `update-badge.test.ts`: 官方详情更新/取消/应用等待委托 Host StateDot；取消未知独立告警；重试和磁盘前移保留 loading，成功/失败/重启立即移除。保留当前 Client 探测、失败重挂及官方 Modal 合同；不代替 Desktop 绘制。
-- `update-source.test.ts`: 公共 GitHub tag 请求的无凭据网络边界；不冒充 Desktop CSP 证明。
+- `updater.test.ts`: 实时清单签名、限流与连续失败分流；首次清单等待卸载不安装、重试通知卸载围栏、第二次 PNPM 超时不误报 GitHub；稳定 tag、固定 Git 提交、官方 Remote 回包封套、显式安装、预检查超时最多重试一次与失败原因白名单；取消回包为独立终态；第四参 activation hook 仅以 `true` 确认升格 `restart-required`，false/throw 保留 restart，旧三参兼容且 dispose 拒绝迟到成功；安装失败保留目标版本，不假定 Manager 回滚磁盘清单，提示覆盖全部已知结果白名单。
+- `update-badge.test.ts`: 重查与手动复制不触发安装。官方详情更新/取消/应用等待委托 Host StateDot；取消未知独立告警；重试和磁盘前移保留 loading，成功/失败/重启立即移除。保留当前 Client 探测、失败重挂及官方 Modal 合同；不代替 Desktop 绘制。
+- `update-source.test.ts`: 公共 GitHub tag 请求的超时、无凭据与限流分类；不冒充 Desktop CSP 证明。
 - `dom-tooltip.test.ts`: 非 React 控件跟随宿主 Tooltip 延时与方位参数，卸载彻底清理。
 - `release-check.test.ts`: 隔离 Git 验发布门。长期 Release 章节与双语 README 当前版本分离。拒绝缺章、漂移、脏树及异位 tag。假 gh 拒绝写请求，不创建 tag。
 - `release-metadata.test.ts`: 双语 README 与 package/locale 文案同源。英文缺失或结构错误时拒绝全部写入，保留块外正文。另验 GitHub 集合与请求边界；不联网。

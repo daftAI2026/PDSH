@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 Host 语言及搜索文案、ConfigForm、Remote、侧栏状态与详情适配器。
+ * [INPUT]: 依赖 Host 语言及搜索文案、ConfigForm、Remote 与 Typert 描述符、侧栏状态与详情适配器。
  * [OUTPUT]: 装配身份、标题、两相机入口、详情字形对齐及设置；更新事件跟随 Bundle 释放；macOS/Windows入口仍经独立 capability 握手。
  * [POS]: 单 Bundle 组合根。迟到扩展不重建工作台，不阻断基础截图。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -127,7 +127,7 @@ export function mountComponent(ctx, doc: Document = document) {
           && runtimeCapabilitiesGeneration === capabilitiesGeneration && runtimeCapabilitiesRemote === capabilities;
       }, typeof ctx.remote.$on === 'function'
         ? listener => ctx.remote.$on('plugin-manager/install-state', listener)
-        : undefined);
+        : undefined, ctx.get?.('typert')?.remotes);
       cleanup.push(() => updater.dispose());
 
       const presentation = mountPresentation(doc);

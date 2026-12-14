@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖生成 Client、Cordis 真注册器、Host 搜索字典与平台夹具。
- * [OUTPUT]: 验证截图字段、两入口注册和 Remote 撤回。
+ * [OUTPUT]: 验证更新签名、截图字段、两入口注册和 Remote 撤回。
  * [POS]: Client 服务图回归；不直调 apply 绕过注入，React root 仅作生命周期桩，不冒充界面或 Main 取像。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -43,6 +43,31 @@ function fixture(platform = 'MacIntel') {
   });
   return { dom, doc, before, roots, plugin };
 }
+
+test('生成 Client 从 Typert 获取实时清单签名，详情检查只查询当前包', async () => {
+  const h = fixture(), ctx = new Context(), requests = [];
+  let updater;
+  const form = { getSnapshot: () => ({ status: 'loading', revision: 0 }), subscribe: () => () => {} };
+  try {
+    await ctx.plugin(child => {
+      child.provide('typert', { remotes: { get: name => name === 'pluginManager/listBundles' ? { parameters: [{ wire: 'options' }] } : undefined } });
+      child.provide('slots', { inject: (_name, callback) => callback(), register(options) {
+        if (options.name === 'plugins.detail.badge') updater = options.inject().updater;
+        return () => {};
+      } });
+      child.provide('locale', { register: () => () => {}, bind: bindHostLocale, subscribe: () => () => {}, getSnapshot: () => ({ active: 'zh' }) });
+      child.provide('configForms', { get: () => form, whileServed: (_ids, fn) => fn() });
+      const manager = { async listBundles(...args) { requests.push(args); return { ok: true, value: [] }; } };
+      child.provide('remote', { pluginManager: manager, async $mount() { return () => {}; } });
+      child.provide('remote.pluginManager', manager);
+    }).await();
+    await ctx.plugin(h.plugin).await();
+    assert.equal(requests.length, 0);
+    await updater.check();
+    assert.deepEqual(structuredClone(requests), [[{ names: ['@daftai/pdsh'] }]]);
+    assert.equal(updater.getSnapshot().checkFailure, 'inventory');
+  } finally { await ctx.fiber.dispose(); h.dom.window.close(); }
+});
 
 test('正式单根 Client 无取像服务也启动；官方 Remote namespace 加入/撤回仅改变相机所有权', async () => {
   const h = fixture(), ctx = new Context(), registrations = new Set();

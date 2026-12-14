@@ -1,11 +1,12 @@
 /**
  * [INPUT]: 依赖版本标签选择与官方 pluginManager 适配器的可控桩。
- * [OUTPUT]: 验证仅高版本固定 SHA 可更新、显式确认、取消回包独立终态，失败保留目标版本；第四参只有确认实现后才将 restart-required 标为 installed，旧三参与卸载围栏不变。
+ * [OUTPUT]: 验证实时清单签名和失败分流。仅高版本固定 SHA 可更新、显式确认、取消回包独立终态，失败保留目标版本；第四参只有确认实现后才将 restart-required 标为 installed，旧三参与卸载围栏不变。
  * [POS]: 自更新合同；不以网络 fixture 充当 Desktop 远端安装证明。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { loadReleaseTags } from '../src/client/update-source.ts';
 import { createUpdateController, selectLatestTag } from '../src/client/updater.ts';
 
 const old = { name: 'v0.1.0', commit: { sha: 'a'.repeat(40) } };
@@ -280,3 +281,65 @@ test('重试进度通知触发卸载，不能继续第二次安装', async () =>
   await update.check(); await update.install()
   assert.equal(installs, 1)
 })
+
+test('每次读清单都遵守实时 Typert 参数：旧版零参，新版仅查自身，未知签名拒绝安装', async () => {
+  const calls = [], installs = [];
+  let parameters = [];
+  const remotes = { get(endpoint) { assert.equal(endpoint, 'pluginManager/listBundles'); return { parameters }; } };
+  const manager = {
+    async listBundles(...args) {
+      calls.push(args);
+      return { ok: true, value: [{ name: '@daftai/pdsh', version: '0.1.0', installed: true }] };
+    },
+    async installBundle(spec) { installs.push(spec); return { ok: true, value: { changed: true, application: 'applied' } }; },
+  };
+  let reads = 0;
+  const update = createUpdateController(manager, async () => { reads++; return [newer]; }, '0.1.0', undefined, undefined, remotes);
+  await update.check();
+  parameters = [{ wire: 'options' }];
+  await update.check();
+  assert.deepEqual(calls, [[], [{ names: ['@daftai/pdsh'] }]]);
+  parameters = [{ wire: 'unexpected' }];
+  await update.install();
+  assert.equal(update.getSnapshot().phase, 'failed');
+  assert.equal(installs.length, 0);
+  parameters = [{ wire: 'options' }, { wire: 'another' }];
+  await update.check();
+  assert.equal(update.getSnapshot().checkFailure, 'inventory');
+  assert.equal(reads, 2);
+  assert.equal(calls.length, 2);
+  update.dispose();
+});
+
+test('真实版本源的限流标记直达更新状态，不触发安装', async () => {
+  const manager = { async listBundles() { return { ok: true, value: [{ name: '@daftai/pdsh', version: '0.1.0', installed: true }] }; },
+    async installBundle() { assert.fail('限流不安装'); } };
+  const update = createUpdateController(manager, () => loadReleaseTags(async () => new Response(null, { status: 429 })), '0.1.0');
+  await update.check();
+  assert.equal(update.getSnapshot().checkFailure, 'rateLimit');
+  await update.install();
+  update.dispose();
+});
+
+test('版本源不可用不自动重试；连续失败开放手动入口，成功清零，不反射异常', async () => {
+  const manager = { async listBundles() { return { ok: true, value: [{ name: '@daftai/pdsh', version: '0.1.0', installed: true }] }; },
+    async installBundle() { return { ok: true, value: { changed: false, application: 'failed' } }; } };
+  let calls = 0;
+  const update = createUpdateController(manager, async () => {
+    if (++calls === 3) return [newer];
+    throw Error('private failure');
+  }, '0.1.0');
+  await update.check();
+  assert.equal(calls, 1);
+  assert.equal(update.getSnapshot().checkFailure, 'source');
+  assert.equal(update.getSnapshot().attempt, undefined);
+  await update.check();
+  assert.equal(update.getSnapshot().attempt, 2);
+  assert.equal(update.manualSource(), 'https://github.com/daftAI2026/PDSH');
+  assert.ok(!JSON.stringify(update.getSnapshot()).includes('private'));
+  await update.check(); await update.install();
+  assert.equal(update.manualSource(), 'github:daftAI2026/PDSH#' + newer.commit.sha);
+  await update.check();
+  assert.equal(update.getSnapshot().attempt, undefined);
+  update.dispose();
+});

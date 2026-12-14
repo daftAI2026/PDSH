@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖真实 UpdateBadge JSX、React/jsdom 与可订阅的更新控制器桩。
- * [OUTPUT]: 验证真实安装等待委托 Host StateDot，取消与应用等待保留 loading；终态移除。取消未知独立告警。
+ * [OUTPUT]: 验证手动更新与重查不安装。真实安装等待委托 Host StateDot，取消与应用等待保留 loading；终态移除。取消未知独立告警。
  * [POS]: 官方 detail.badge slot 的交互合同；不把 fixture 结果当成 Desktop 网络证明。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -28,7 +28,7 @@ async function mountBadge(subject = { kind: 'bundle', pkg: { name: '@daftai/pdsh
       if (id === '@deepseek-ai/dsh-client-ui-primitives') return {
         Button: ({ children, variant, size, ...props }) => React.createElement('button', { type: 'button', ...props }, children),
         Tooltip: ({ children, label, side, delayMs, focusDelayMs, portal }) => React.cloneElement(children, { 'data-native-tooltip': label, 'data-side': side, 'data-delay-ms': delayMs, 'data-focus-delay-ms': focusDelayMs, 'data-portal': String(portal) }),
-        Modal: ({ open, title, description, closeLabel, onClose, footer }) => open ? React.createElement('div', { role: 'dialog', 'aria-label': title }, description, React.createElement('button', { 'aria-label': closeLabel, onClick: onClose }, closeLabel), footer) : null,
+        Modal: ({ open, children, title, description, closeLabel, onClose, footer }) => open ? React.createElement('div', { role: 'dialog', 'aria-label': title }, description, children, React.createElement('button', { 'aria-label': closeLabel, onClick: onClose }, closeLabel), footer) : null,
         StateDot: ({ state, className }) => React.createElement('svg', { 'data-host-state-dot': state, 'aria-hidden': 'true', className }),
       };
       throw new Error(id);
@@ -41,6 +41,7 @@ async function mountBadge(subject = { kind: 'bundle', pkg: { name: '@daftai/pdsh
   const listeners = new Set();
   const updater = {
     getSnapshot: () => state,
+    manualSource: () => 'https://github.com/daftAI2026/PDSH',
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     check() { ++checks; },
     install() { ++installs; },
@@ -102,12 +103,32 @@ test('安装重试及磁盘版本前移保留 loading；卸载后无自有订阅
   } finally { await h.close(); }
 });
 
-test('仅自身已安装 Bundle 自动探测；无更新或探测失败不显示按钮', async () => {
+test('仅自身已安装 Bundle 自动探测；无更新静默，检查失败可重查或手动更新', async () => {
   const h = await mountBadge();
   try {
     await h.render(); assert.equal(h.checks(), 1); assert.equal(h.doc.querySelector('button'), null);
     await h.state({ phase: 'current' }); assert.equal(h.doc.querySelector('button'), null);
-    await h.state({ phase: 'failed', operation: 'check' }); assert.equal(h.doc.querySelector('button'), null);
+    await h.state({ phase: 'failed', operation: 'check', checkFailure: 'source' });
+    assert.equal(h.doc.querySelector('[role="alert"]').textContent, 'update.checkFailed');
+    const manual = () => h.doc.querySelector('[data-pdsh-update-manual]');
+    assert.equal(manual(), null);
+    await act(async () => h.doc.querySelector('[data-pdsh-update-recheck]').click());
+    assert.equal(h.checks(), 2);
+    await h.state({ phase: 'failed', operation: 'check', checkFailure: 'source', attempt: 2 });
+    assert.ok(manual());
+    for (const reason of ['inventory', 'rateLimit']) {
+      await h.state({ phase: 'failed', operation: 'check', checkFailure: reason });
+      assert.equal(h.doc.querySelector('[role="alert"]').textContent, 'update.' + reason);
+      assert.ok(manual());
+    }
+    assert.equal(h.doc.querySelector('[role="dialog"]'), null);
+    await act(async () => manual().click());
+    assert.match(h.doc.querySelector('[role="dialog"]').textContent, /https:\/\/github.com\/daftAI2026\/PDSH/);
+    await act(async () => h.doc.querySelector('[data-modal-autofocus]').click());
+    assert.match(h.doc.querySelector('[role="dialog"]').textContent, /update.selectAddress/);
+    assert.equal(h.installs(), 0);
+    await h.state({ phase: 'current' });
+    assert.equal(h.doc.querySelector('[role="dialog"]'), null);
   } finally { await h.close(); }
   const other = await mountBadge({ kind: 'bundle', pkg: { name: '@other/plugin', version: '0.1.1', installed: true } });
   try { await other.render(); assert.equal(other.checks(), 0); assert.equal(other.doc.querySelector('button'), null); }
@@ -189,6 +210,7 @@ test('安装失败时清单版本已前移仍保留终态反馈且不再探测�
     assert.match(h.doc.querySelector('[role="alert"]')?.textContent ?? '', /update.installFailed/);
     assert.equal(h.doc.querySelector('[data-pdsh-update-install]'), null);
     assert.equal([...h.doc.querySelectorAll('button')].some(button => button.textContent === 'update.retry'), false, '旧 Client 已不匹配磁盘清单，不提供无法兑现的重新检查');
+    assert.equal(h.doc.querySelector('[data-pdsh-update-manual]'), null);
     assert.equal(h.checks(), 1, '元数据版本已超过当前 Client，不能继续探测或重试旧代码');
   } finally { await h.close(); }
 });
@@ -220,6 +242,7 @@ test('同一 updater 存活时详情重挂保留安装失败，不自动重新�
     await act(async () => h.doc.querySelector('[data-pdsh-update-install]').click());
     await h.state({ phase: 'failed', operation: 'install', version: '0.1.2' });
     await h.remount();
+    assert.ok(h.doc.querySelector('[data-pdsh-update-manual]'));
     assert.equal(h.checks(), 1, '自动探测不得覆盖已有安装失败；明确重试仍由用户触发');
     assert.match(h.doc.querySelector('[role="alert"]')?.textContent ?? '', /update.installFailed/);
     assert.ok([...h.doc.querySelectorAll('button')].find(button => button.textContent === 'update.retry'));
