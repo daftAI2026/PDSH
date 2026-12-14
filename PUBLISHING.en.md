@@ -249,6 +249,22 @@ Source, archive, or isolated Host success does not prove Desktop behavior.
 2. Use `verify-host.ts` with the target DSH's actual PluginManager, Typert Loader, and bundled PNPM in a fresh temporary profile owned by the current user. Bind installed version, runtime bytes, and source digests. Check one root row/Client, eight feature combinations, revision writes and restoration, disable, and re-enable. Do not disable `blockExoticSubdeps`, replace the resolver, or fabricate active state. This gate takes no pixels and does not replace Desktop UI testing.
 3. Record actual Desktop acceptance separately: the target artifact's theme, entries, search expansion/collapse, three feature switches, capture coverage/scale, retake, copy, directory selection/direct save, cancellation, and disable. Verify official-manager upgrades separately; experimental reinstall is not upgrade evidence. Ordinary feature switches need no restart. Package replacement follows the Host's explicit load/restart result and preserves unsaved work.
 
+## 0.5.21 Release Decision: Harness 0.3 Sidebar and Capture Service
+
+Address fixed-width strokes, clipped controls in the collapsed sidebar, and scrolling title masking tracked under [#8](https://github.com/daftAI2026/PDSH/issues/8).
+Keep the generator and protocol inputs pinned at build time.
+At runtime, use Cordis and the Typert protocol supplied by the same host.
+Rebuild the universal helper with the macOS 27.2 SDK, retaining macOS 14 as the minimum.
+The Windows reuse check pins that binary and all unchanged build inputs.
+
+On Desktop 0.3.0-rc.2, the 0.5.9 capture service is unavailable before the upgrade starts.
+The old-shell same-process upgrade gate failed. A restart-free upgrade is not guaranteed.
+If the controls do not return, save your work and restart normally as directed by the host.
+The user authorized publishing this repair tag first and will perform the actual upgrade.
+Desktop interaction, native pixel alignment and Windows machine acceptance remain pending.
+Isolated installation, actual runtime loading, disable and re-enable must pass.
+Push only main and v0.5.21. Do not create a GitHub Release or publish to npm.
+
 ## 0.5.20 Release Decision: Settings Snapshots and Template Provenance
 
 Remove schema callbacks that fail official form projection and JSON transport.
