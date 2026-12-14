@@ -90,7 +90,6 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "0.2.0-rc.2",
     "@deepseek-ai/schemastery": "3.18.5",
     "blobatar": "2.7.0",
     "zod": "4.4.3"
@@ -98,6 +97,7 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "4.0.5",
     "@deepseek-ai/dsh-typert-generator": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.0-rc.2",
     "@deepseek-ai/dsh-typert-registry": "0.2.0-rc.2",
     "@types/node": "22",
     "@types/react": "19",
@@ -109,7 +109,8 @@
     "typescript": "6.0.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.4 || ~4.1.0"
+    "@deepseek-ai/cordis": "~4.0.4 || ~4.1.0 || ~4.2.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.0-rc.2 <0.2.1 || >=0.2.1-rc.1 <0.2.2 || >=0.2.2-rc.1 <=0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2"
   },
   "repository": {
     "type": "git",

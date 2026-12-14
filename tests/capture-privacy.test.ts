@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖标题与身份严格识别、临时标记及视口/PNG 比例映射。
+ * [INPUT]: 依赖纯文本与滚动标题、身份识别、临时标记及视口/PNG 比例映射。
  * [OUTPUT]: 验证标题/头像/名称独立遮挡、未登录 More 退让、未知结构、属性所有权和比例守卫。
  * [POS]: capture 隐私回归测试；不宣称覆盖聊天消息或宿主数据。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -138,6 +138,18 @@ test('标题遮挡不等于身份遮挡，身份未获准时不碰账户信息�
   assert.equal(input.hasAttribute('data-pdsh-capture-redact'), false);
   restore(); dom.window.close();
 });
+test('空白会话的滚动标题与拍前遮挡共用可视外框，且保留空首格围栏', () => {
+  const dom = new JSDOM('<div data-slot="sidebar.workspaces"><div role="treeitem" data-row-key="session:blank" aria-selected="true"><span></span><span><span>新会话</span></span></div></div>');
+  const doc = dom.window.document, row = doc.querySelector('[role="treeitem"]');
+  const title = row.lastElementChild, before = row.outerHTML;
+  const restore = markDSHPrivacyPlaceholders(doc);
+  assert.equal(title.getAttribute('data-pdsh-capture-redact'), 'text');
+  restore(); assert.equal(row.outerHTML, before);
+  row.firstElementChild.textContent = 'unknown';
+  assert.deepEqual(recognizedSidebarTitles(doc), []);
+  dom.window.close();
+});
+
 test('拍照和显示灰条识别同一标题；临时拍照标记不改变用户的开关或原文', () => {
   const dom = new JSDOM(`<div data-slot="sidebar.workspaces"><div role="treeitem" data-row-key="session:one"><span></span><span>原始标题</span></div><div role="treeitem" data-row-key="session:bad"><span>未知前置内容</span><span>不要碰</span></div></div>`);
   const doc = dom.window.document, title = recognizedSidebarTitles(doc)[0], titles = mountSidebarRedaction(doc);

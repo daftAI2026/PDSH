@@ -1,7 +1,7 @@
 <!--
 [INPUT]: 依赖 DeepSeek Harness upstream 的固定 rc.2 Typert protocol 源与 MIT 许可。
 [OUTPUT]: 记录 build-only TypeScript 分析输入来源及所有文件 SHA-256。
-[POS]: 第三方源码 provenance；包运行时仍解析精确 npm 依赖，本目录不进入 PDSH tgz。
+[POS]: 第三方源码 provenance；运行时从宿主解析同代协议 peer，本目录不进入 PDSH tgz。
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 # Typert protocol source reference
@@ -9,7 +9,7 @@
 - Upstream: `https://github.com/deepseek-ai/deepseek-harness`
 - Commit: `639ed015397290b3745d163aafe02ffee4aa3f84`
 - Package: `packages/typert/protocol`, `@deepseek-ai/dsh-typert-protocol@0.2.0-rc.2`
-- Purpose: official `WorkspaceTypertGenerator` build-time type/reference analysis only. Production Host code imports the exact npm runtime dependency; this directory is neither an installable workspace package nor a packaged runtime copy.
+- Purpose: official `WorkspaceTypertGenerator` build-time type/reference analysis only. The local generator and tests use the pinned development dependency. Production resolves the protocol as a peer from the same Host as Cordis; this directory is neither an installable workspace package nor a packaged runtime copy.
 - `package.json` keeps upstream bytes (including workspace protocol specifiers); package resolution in the temporary analyzer workspace is supplied by the exact npm dependency and TypeScript source paths.
 
 | Path | SHA-256 |

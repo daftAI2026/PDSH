@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 shared 包配置身份、export/跨平台目录语法与官方 accepted Settings revision；不再依赖 Fetch、Main 或 Inspector。
+ * [INPUT]: 依赖 shared 配置身份和跨平台目录语法。当前 Context 提供 Loader 与 Settings revision。
  * [OUTPUT]: 提供 root Config 的拍照身份遮挡/导出字段与 legacy/custom 或绑定模板的默认来源。字段保持可传输的纯数据 schema。
  * [POS]: Host 配置适配边界；截图身份开关与常驻 maskIdentity 独立，Native Remote 生命周期由 service 单独持有。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -26,7 +26,7 @@ export const CAPTURE_CONFIG_FIELDS = {
 
 /** 只迁移旧空目录；模板由共享纯合同解释来源，不在加载事务内嵌套写入。 */
 export async function normalizeLegacyCaptureExport(ctx: any, isDisposed = () => false): Promise<void> {
-  await ctx.root.loader.await()
+  await ctx.loader.await()
   if (isDisposed()) return
   const section = ctx.settings.describe().find((view: { ns: string }) => view.ns === ROOT_NAMESPACE)
   if (!section) return

@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖原生 SVG 或同页官方 symbol 的实时坐标与计算描边。
- * [OUTPUT]: 提供原生描边密度读取和不同 SVG 坐标系间的线宽匹配；未知或非等比几何返回 null。
+ * [INPUT]: 读取原生 SVG 或同页官方 symbol 的坐标、路径及计算描边。
+ * [OUTPUT]: 将缩放描边和固定像素描边归一为显示宽度占比。混合或未知几何返回 null。
  * [POS]: search-entry 与 native-style-probe 共用的图标几何边界，显示比例和图稿坐标不能混为一谈。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -21,7 +21,7 @@ function artwork(source: Element): Element | null {
   if (matches.length !== 1) return null;
   const symbol = matches[0];
   if (symbol.localName !== 'symbol' || !symbol.closest('svg[data-dsh-icon-sprite]') ||
-    symbol.querySelector('use, [transform], [vector-effect]')) return null;
+    symbol.querySelector('use, [transform]')) return null;
   return symbol;
 }
 
@@ -39,12 +39,19 @@ export function readNativeStrokeRatio(source: Element, size: CSSStyleDeclaration
   if (size.vectorEffect && size.vectorEffect !== 'none') return null;
   if (ink.vectorEffect && ink.vectorEffect !== 'none') return null;
   if (ink.transform && ink.transform !== 'none') return null;
-  return stroke / box[2];
+  // +--- 固定描边按显示宽度取密度；仅接受共用根线宽的单层路径 ---+
+  if (!native.querySelector('[vector-effect]')) return stroke / box[2];
+  for (const path of native.children) {
+    if (path.localName !== 'path' || path.childElementCount ||
+      path.getAttribute('vector-effect') !== 'non-scaling-stroke' ||
+      path.matches('[stroke-width], [transform], [style]')) return null;
+  }
+  return stroke / width;
 }
 
-export function matchNativeIconStroke(source: Element, target: Element, size: CSSStyleDeclaration): string | null {
-  const ratio = readNativeStrokeRatio(source, size), ownBox = viewBox(target);
-  if (ratio === null || !ownBox) return null;
+export function matchNativeIconStroke(ratio: number, target: Element, size: CSSStyleDeclaration): string | null {
+  const ownBox = viewBox(target);
+  if (!ownBox) return null;
   // 非等比例显示的线宽随方向变化；单一描边数值不能保真。
   if (Number.parseFloat(size.width) * ownBox[3] !== Number.parseFloat(size.height) * ownBox[2]) return null;
   return String(ratio * ownBox[2]);

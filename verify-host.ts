@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 精确 Host、归档、同代 runtime 与 PNPM；升级门使用官方访问策略和 Peer。Windows 验真实 ACL。
+ * [INPUT]: 精确 Host、归档、同代 runtime 与 PNPM。临时 profile 不加载补丁或路径叠层。升级门使用官方访问策略和 Peer。Windows 验真实 ACL。
  * [OUTPUT]: 验官方 Manager/HMR 安装、JSON 快照、模板来源、身份配置与业务生命周期。不取像或下载媒体。
  * [POS]: 仓库根目录的集成验收入口；只操作调用方指定且 owner/权限验证的临时 profile，不改写 DSH 用户 profile 或替代官方解析器。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -317,7 +317,9 @@ async function main(): Promise<void> {
   const profileContext = {
     dir: consumerProfile,
     name: profileName,
+    // +--- 旧 Host 读取补丁列表，新 HMR 监听路径。两者均不得继承用户叠层。 ---+
     overlays: [],
+    overlayPaths: [],
     home: join(consumerProfile, 'home'),
     installAnchor,
     patchPath: join(consumerProfile, 'cordis.patch.yml'),

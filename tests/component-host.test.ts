@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖生成 Host Config、版本业务闭包、root owner 的 captureEnabled observer、平台 helper 路径解析与纯 Settings 默认迁移。
+ * [INPUT]: 依赖生成 Host Config、版本业务闭包与平台助手。配置迁移使用当前 Loader 和 Settings。
  * [OUTPUT]: 验证唯一配置地址、仅所属事件刷新官方取像服务以及无 Main/Fetch 控制回退。
  * [POS]: 新 RC Host 组合合同；不执行原生 helper、不申请权限或写用户 profile，旧桥独立测试不证明此路径。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -28,7 +28,7 @@ test('Loader owner 才刷新 captureEnabled；其它路径/其它Fiber不能改�
 });
 test('capture 配置 apply 只处理默认迁移，不碰 connection/Main/bootstrap 或取像',async()=>{
  const cleaned=[];
- const context={root:{loader:{await:async()=>{}}},settings:{describe:()=>[{ns:'pdsh',value:{saveDirectory:'/chosen',fileNamePattern:'chosen'}}]},
+ const context={loader:{await:async()=>{}},settings:{describe:()=>[{ns:'pdsh',value:{saveDirectory:'/chosen',fileNamePattern:'chosen'}}]},
   inject(keys,callback){assert.deepEqual(keys,['settings']);callback(context);},effect(callback){cleaned.push(callback());},
   get connection(){assert.fail('新路径不使用旧连接');}};
  apply(context);await new Promise(resolve=>setImmediate(resolve));for(const cleanup of cleaned)cleanup();

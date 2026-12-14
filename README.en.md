@@ -41,7 +41,7 @@ Choose the fixed version `v0.5.20`. Existing users can confirm an upgrade on the
 
 ## Environment and Limits
 
-- Host baseline: **DeepSeek Harness Desktop 0.2.0-rc.2**, with API and layout adapters for **0.2.2-rc.1**. Desktop behavior, native capture alignment, and Windows compatibility on newer hosts require separate acceptance. Supported platforms: macOS 14+ (Apple Silicon or Intel) and Windows 10 1903+ x64.
+- Host baseline: **DeepSeek Harness Desktop 0.2.0-rc.2**, with API and sidebar adapters in source for **0.2.2-rc.3** and **0.3.0-rc.1 / rc.2**. This does not establish support in the published version. Desktop behavior, native capture alignment, and Windows compatibility on newer hosts require separate acceptance. Supported platforms: macOS 14+ (Apple Silicon or Intel) and Windows 10 1903+ x64.
 - Save as PNG, JPEG, or WebP; copy as PNG. The default folder is `Downloads` under your home directory. You can choose another folder. Duplicate filenames receive a number; existing files are not overwritten. If the save result is unknown, check the folder before retrying.
 - The default filename template is `PDSH-{date}-{time}`. Legacy settings keep their stored value until you choose **Use default**. This is optional, not a required upgrade step. Saving a template records an explicit custom choice, even when it matches an old default.
 - macOS fetches up to five representative wallpapers. Windows selects up to five installed default and theme images; it does not read the user's current wallpaper or download from the network.

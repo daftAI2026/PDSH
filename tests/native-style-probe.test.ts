@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖原生控件探针、内联与 symbol 图稿、jsdom 计算样式。
+ * [INPUT]: 依赖原生控件探针、两类描边图稿与 jsdom 计算样式。
  * [OUTPUT]: 验证原生控件、图标与 Tooltip 测量随变化同步，合法零长度保真、目标缺席时清理陈旧值且卸载归还原值。
  * [POS]: 原生样式边界的回归合同；真实 Tooltip bubble fixture 只证明计算样式读取，不冒充真实 DSH Desktop 验收。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -106,6 +106,9 @@ test('原生探针同步读取 symbol 实际图稿，替换图稿后重采且不
   doc.querySelector('symbol').setAttribute('viewBox', '0 0 56 56');
   await tick(dom.window);
   assert.equal(value(doc, '--pdsh-native-icon-stroke-ratio'), '0.03125');
+  doc.querySelector('symbol path').setAttribute('vector-effect', 'non-scaling-stroke');
+  await tick(dom.window);
+  assert.equal(value(doc, '--pdsh-native-icon-stroke-ratio'), String(1.75 / 14));
   doc.querySelector('symbol').remove();
   await tick(dom.window);
   assert.equal(value(doc, '--pdsh-native-icon-stroke-ratio'), '');

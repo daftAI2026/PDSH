@@ -10,15 +10,15 @@
 - `capture-settings.tsx`: Plugins 截图区提供独立身份遮挡开关与询问/直接保存、完整目录、格式/文件名模板；旧/无效 ready 配置显示中英重启提示并锁住全部字段与目录 picker，目录位不泄漏 fallback/不误报目录故障；loading 不误报，完整后续快照恢复原 revision 写入；模板保存与来源原子提交，恢复默认绑定当前模板；来源缺失时不写未知地址；身份开关不改常驻 maskIdentity 或工作台标题偏好。
 - `capture-notice.tsx`: DOM 控制器到官方 React Toast 的适配边界；宿主拥有样式、portal 和默认消失周期，序号重挂载与完成围栏防止同文重显或旧回调干扰。
 - `native-style-probe.ts`: 原生样式效果边界；测量真实 Input/Button/Switch/字段/Tooltip，监听主题、DOM、资源加载和尺寸变化，未变不写、来源消失撤销旧值、控件重建转移局部观察权，停用精确恢复变量与观察器。
-- `native-icon.ts`: 内联 SVG 与同页官方 symbol 共用描边采样。外层提供显示尺寸，实际图稿提供坐标与描边。拒绝外部引用、重复 ID、嵌套 use 及未知几何，供入口和探针共用。
+- `native-icon.ts`: 入口与探针共用内联 SVG 或同页唯一 symbol。缩放描边按坐标宽度取密度。固定描边按显示宽度取密度。拒绝外链、嵌套 use、混合描边和未知几何。
 - `avatar-image.tsx`: 设置预览与历史缩略图的同一图像组件。唯一 CSS 类定义尺寸、圆形裁切与细描边；只转发来源和加载事件，不读配置或账号。
 - `avatar-history-popover.tsx`: 一张或两张头像按实际数量居中。复用 AvatarImage，不单独缩放图片。Host MenuSurface 与外点 hook 构成非模态 dialog。唯一 CSS 锚点配对触发器与 portal。浏览器拥有定位及越界回退；无锚点能力时居中。父层独占配置；本层拥有展开、图片加载与焦点。Tab 只遍历，坏图禁选。
 - `settings-card.tsx`: 正常读取只用 aria-busy，不增可见提示行。 头像、来源与两个旧本地图通过同一 revision 原子提交。历史按 MRU 去重轮换；失败不推进。旧 Host 缺历史字段时保留基础换头像，只提交既有字段，不展示兼容提示；损坏字段不降级。能力切换使在途旧事务失效。React 身份设置消费独立账号状态。未登录禁用账号来源，退出临时生成预览，不写配置。来源标签归右侧操作组，保留原生文字间距。Host 拥有开关与来源；昵称只持有局部草稿。
 - `update-badge.tsx`: 自身详情更新状态；更新、取消与应用等待委托 Host StateDot。仅可撤回阶段显示取消；未知取消独立告警，终态移除 loading。磁盘前移保留本控制器结果，失配不提供旧 Client 重试。失败原因用白名单，重试明示一次；restart 使用官方 Modal，不持有跨 Fiber 结果。
 - `presentation.ts`: 唯一账号结构识别与视觉覆盖。独立发布账号状态。未登录头像借用官方 AccountMenu 样式。身份行复用登录布局，保留原按钮和菜单。未知样式撤销覆盖。退出后临时生成头像，不改配置。拍照复用可见身份边界。
 - `plugin-detail-typography.ts`: 唯一自身详情标题的排版标记。CSS text-box 裁去标题字体留白；不改变版本胶囊。未知结构撤销标记，卸载归还自有属性。
-- `sidebar-redaction.ts`: rc.2 侧栏文本叶适配器；识别工作区、普通/空白会话与搜索标题，窄约束关联 HoverCard。
-- `search-entry.ts`: 搜索邻接帽子与相机的窄 DOM 适配。实时采样原生图稿、尺寸与透明度，跟随 symbol 替换及引用变化。未知几何退让，不替换搜索，初拍/重拍保留两个入口。
+- `sidebar-redaction.ts`: 工作区、会话和搜索共用标题识别。滚动标题绑定外框，供灰条与拍前遮挡复用。仅关联唯一行新建的固定浮卡，兼容透明包装与指针桥。
+- `search-entry.ts`: 搜索邻接帽子与相机的窄 DOM 适配。两入口共用一次原生图稿采样。宽栏并排，窄栏各用一个搜索框，避免裁切。未知几何退让，不替换搜索，初拍/重拍保留两个入口。
 - `dom-tooltip.css`: 非 React 提示泡消费真实 Host Tooltip 的实时计算参数与主题变量。
 - `dom-tooltip.ts`: 为侧栏和工作台的非 React 按钮提供单例委托提示；参数/视觉跟随 DSH Tooltip，React 控件直接用原生组件。
 - `camera-icon.svg`: 截图入口的 Lucide 线条图形；交互几何与整体透明度由原生搜索同步。

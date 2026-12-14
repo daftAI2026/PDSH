@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖单包 manifest、双语说明及短详情、官方 Typert 面、DTO 与 helper。
+ * [INPUT]: 依赖单包 manifest、宿主 peer、双语说明及短详情、官方 Typert 面、DTO 与 helper。
  * [OUTPUT]: 验拓扑、接口、架构和字节。POSIX 源文件与所有平台真实 tgz 独立验 0755。
  * [POS]: 构建与发布共用的静态分发门；支持独立临时 RC 身份且维持同一产物门；只读本包与明确版本 tgz，不执行 bundle/helper，不访问用户 profile。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -54,10 +54,14 @@ export function validateBundleArtifacts(root: string): void {
   for (const [name, version] of Object.entries(manifest.dependencies ?? {})) {
     if (name.startsWith('@daftai/pdsh') || typeof version !== 'string' || !/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version)) throw new Error(`bundle dependency ${name} must be exact, not a component source or range`);
   }
-  if (manifest.dependencies?.['@deepseek-ai/dsh-typert-protocol'] !== '0.2.0-rc.2' || manifest.dependencies?.zod !== '4.4.3') throw new Error('Host Typert runtime dependencies must stay on the verified rc.2 protocol and generated-schema version');
+  const protocol = '@deepseek-ai/dsh-typert-protocol';
+  if (manifest.dependencies?.[protocol] || manifest.dependencies?.['@deepseek-ai/cordis'] ||
+      manifest.devDependencies?.[protocol] !== '0.2.0-rc.2' || manifest.dependencies?.zod !== '4.4.3')
+    throw new Error('Typert must use the Host runtime and the pinned build protocol and schema');
   if (manifest.devDependencies?.['@deepseek-ai/dsh-typert-generator'] !== '0.2.0-rc.2') throw new Error('Typert generation must use the exact official rc.2 compiler');
-  const peers = Object.entries(manifest.peerDependencies ?? {});
-  if (peers.length !== 1 || peers[0][0] !== '@deepseek-ai/cordis' || peers[0][1] !== '~4.0.4 || ~4.1.0')
+  const peers = manifest.peerDependencies ?? {};
+  if (Object.keys(peers).length !== 2 || peers['@deepseek-ai/cordis'] !== '~4.0.4 || ~4.1.0 || ~4.2.0' ||
+      peers[protocol] !== '>=0.2.0-rc.2 <0.2.1 || >=0.2.1-rc.1 <0.2.2 || >=0.2.2-rc.1 <=0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2')
     throw new Error('unsupported bundle Host peer declaration');
   for (const hook of ['preinstall', 'install', 'postinstall', 'prepare']) if (manifest.scripts?.[hook]) throw new Error(`bundle must not require ${hook} installation hook`);
   for (const file of ['index.js', 'client.js', 'client.js.map', 'lib/typert.host.js', 'lib/typert.host.d.ts', 'lib/typert.remote-client.js', 'lib/typert.remote-client.d.ts', 'native/window-capture', 'cordis.patch.yml', 'plugin-icon.svg', 'locale/*.json']) {

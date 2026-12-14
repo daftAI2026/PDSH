@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 jsdom 与 sidebar-redaction.js 的 rc.2 结构适配器。
+ * [INPUT]: 依赖 jsdom 与 sidebar-redaction.ts 的纯文本、滚动标题和浮卡识别。
  * [OUTPUT]: 验证标题叶节点的精确归属、portal 关联、原文保留与生命周期恢复。
  * [POS]: PDSH 侧栏标题视觉遮罩合同；不把 fixture 结果冒充 Electron 实窗验收。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -105,6 +105,41 @@ test('只标记唯一侧栏中的 workspace/session 标题叶，包含原生空�
   assert.equal(sessionTitle.hasAttribute('data-pdsh-redacted-title'), false);
   assert.equal(doc.body.innerHTML, original);
   controller.dispose(); dom.window.close();
+});
+
+test('滚动标题只标记稳定的外框；多叶、交互节点或额外层级均退让', () => {
+  const { dom, doc, sessionTitle } = rowFixtures();
+  const controller = mountSidebarRedaction(doc);
+  sessionTitle.innerHTML = '<span>Session Secret</span>';
+  sessionTitle.setAttribute('data-marquee', '');
+  controller.update(true);
+  assert.equal(sessionTitle.getAttribute('data-pdsh-redacted-title'), 'session');
+  assert.equal(sessionTitle.firstElementChild.hasAttribute('data-pdsh-redacted-title'), false);
+  for (const html of ['<span>one</span><span>two</span>', 'text<span>extra</span>', '<span><span>deep</span></span>', '<span role="button">action</span>', '<span> </span>']) {
+    sessionTitle.innerHTML = html;
+    controller.refresh();
+    assert.equal(sessionTitle.hasAttribute('data-pdsh-redacted-title'), false, html);
+  }
+  controller.dispose(); dom.window.close();
+});
+
+test('带或不带桥的 HoverCard 只遮挡当前行的新浮卡，不碰相邻内容', async () => {
+  for (const bridge of ['', '<span data-hovercard-bridge="" aria-hidden="true"></span>']) {
+    const { dom, doc, session } = rowFixtures();
+    const controller = mountSidebarRedaction(doc);
+    controller.update(true);
+    session.dispatchEvent(new dom.window.MouseEvent('pointerover', { bubbles: true }));
+    const portal = doc.createElement('span');
+    portal.style.display = 'contents';
+    portal.innerHTML = `${bridge}<div style="position:fixed"><div><div>Session Secret</div><div>time</div></div></div>`;
+    doc.body.append(portal); await tick(dom);
+    const title = portal.querySelector('div > div > div');
+    assert.equal(title.getAttribute('data-pdsh-redacted-title'), 'session');
+    assert.equal(title.nextElementSibling.hasAttribute('data-pdsh-redacted-title'), false);
+    portal.prepend(doc.createElement('span')); await tick(dom);
+    assert.equal(title.hasAttribute('data-pdsh-redacted-title'), false);
+    controller.dispose(); dom.window.close();
+  }
 });
 
 test('只遮罩搜索结果标题与 workspace 名，不触碰状态、snippet、time 或相邻结构', () => {

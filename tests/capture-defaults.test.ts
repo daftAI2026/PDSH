@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 capture.ts 的真实 Schemastery 字段及 Settings revision/mutate 接口桩。
+ * [INPUT]: 依赖 capture.ts 的真实 Schemastery 字段及当前 Context 的 Loader、Settings 接口桩。
  * [OUTPUT]: 验证旧模板原样保留及官方表单投影后的 JSON 校验。保留自定义值与卸载围栏。
  * [POS]: Host 配置迁移契约；不访问用户 profile、不启动 Main bridge。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -14,7 +14,7 @@ import { CAPTURE_CONFIG_FIELDS, normalizeLegacyCaptureExport } from '../src/host
 function fixture(value, revision = 9) {
   const writes = [];
   const ctx = {
-    root: { loader: { await: async () => {} } },
+    loader: { await: async () => {} },
     settings: {
       describe: () => [{ ns: 'pdsh', value, revision }],
       async mutate(...args) { writes.push(args); return false; },

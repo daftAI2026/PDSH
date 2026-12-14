@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖真实入口适配器、线稿与内联 SVG/symbol 搜索夹具。
+ * [INPUT]: 依赖真实入口适配器、线稿与缩放或固定描边的搜索图稿。
  * [OUTPUT]: 验证邻接挂载、状态/导航隔离、拍摄时保留两入口、动态等效笔画、原生样式/透明度、未知几何退让与资源释放。
  * [POS]: PDSH 入口适配合同；不能替代确切 runtime 的真实 React/布局验收。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -51,6 +51,34 @@ test('symbol 图标无外层 viewBox 时立即挂载两入口，图稿替换和 
   assert.equal(buttons().length, 2);
   for (const button of buttons()) assert.ok(Math.abs(Number(button.querySelector('svg').getAttribute('stroke-width')) - 2.4) < 1e-10);
   assert.equal(nativeSvg.hasAttribute('viewBox'), false, '不修补或修改宿主 SVG');
+  entry.dispose(); dom.window.close();
+});
+
+test('固定描边按显示宽度换算；混合、局部覆盖或未知效果撤回两入口', async () => {
+  const { dom, doc, options } = setup();
+  const svg = doc.querySelector('button svg');
+  svg.removeAttribute('viewBox');
+  svg.innerHTML = '<use href="#search" />';
+  const path = '<path stroke="currentColor" vector-effect="non-scaling-stroke" d="M1 1L8 8"/>';
+  doc.body.insertAdjacentHTML('afterbegin', `<svg data-dsh-icon-sprite><symbol id="search" viewBox="0 0 16 16" style="stroke-width:1px">${path}${path}</symbol></svg>`);
+  options.capture = { icon, label: () => '截图', state: options.state, onActivate() {} };
+  const entry = mountSearchEntry(doc, options);
+  const strokes = () => [...doc.querySelectorAll('[data-pdsh-entry-first] svg, [data-pdsh-capture-entry] svg')]
+    .map(node => Number(node.getAttribute('stroke-width')));
+  assert.deepEqual(strokes(), [24 / 14, 24 / 14]);
+  svg.style.width = svg.style.height = '18px';
+  await tick();
+  assert.deepEqual(strokes(), [24 / 18, 24 / 18]);
+  const first = doc.querySelector('symbol path');
+  for (const [name, value] of [['vector-effect', 'none'], ['vector-effect', 'unknown'], ['stroke-width', '2'], ['transform', 'scale(2)']]) {
+    first.setAttribute(name, value);
+    await tick();
+    assert.deepEqual(strokes(), []);
+    if (name === 'vector-effect') first.setAttribute(name, 'non-scaling-stroke');
+    else first.removeAttribute(name);
+    await tick();
+    assert.equal(strokes().length, 2);
+  }
   entry.dispose(); dom.window.close();
 });
 
@@ -234,6 +262,25 @@ test('搜索展开时隐藏；关闭后复现；翻译和原生 class 改动同�
   native.setAttribute('aria-label', 'Search sessions');
   setSearchLabel('Search sessions');
   await tick(); assert.equal(button.hidden, false); assert.equal(button.className, 'new-native-class');
+  entry.dispose(); dom.window.close();
+});
+
+test('收起时每个入口独占一个原生单按钮裁切框，展开后移除两个框', async () => {
+  const { dom, doc, options, opened } = setup(browser(false));
+  options.capture = { icon, label: () => '截图', state: options.state, onActivate: () => opened.push('capture') };
+  const entry = mountSearchEntry(doc, options);
+  const search = doc.querySelector('button[aria-label="搜索会话"]').parentElement;
+  const camera = search.previousElementSibling, hat = camera.previousElementSibling;
+  assert.equal(hat.className, search.className);
+  assert.equal(camera.className, search.className);
+  assert.equal(hat.childElementCount, 1);
+  assert.equal(camera.childElementCount, 1);
+  hat.querySelector('[data-pdsh-search-entry]').click();
+  camera.querySelector('[data-pdsh-capture-entry]').click();
+  assert.deepEqual(opened, ['toggle', 'capture']);
+  doc.body.innerHTML = browser(); await tick();
+  assert.equal(doc.querySelectorAll('[data-pdsh-entry-shell]').length, 0);
+  assert.ok(doc.querySelector('[data-pdsh-search-entry] + [data-pdsh-capture-entry] + .native-search-slot'));
   entry.dispose(); dom.window.close();
 });
 

@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 rc.2 `sidebar.workspaces` 与 Rows.tsx 的普通/空白会话行、搜索结果结构及 HoverCard portal。
+ * [INPUT]: 依赖 sidebar.workspaces 行、MarqueeText 单层文本、搜索结果和 HoverCard 浮卡。
  * [OUTPUT]: 提供可撤销标题 marker 及同源识别结果，供截图隐私占位复用而不复制选择器。
- * [POS]: 侧栏标题遮罩 DOM 适配器；只标记文本叶，不改原文、命中区域、事件或滚动状态。
+ * [POS]: 侧栏标题遮罩 DOM 适配器。标记稳定标题框，不改原文、命中区域或滚动状态。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -30,6 +30,17 @@ function textLeaf(node) {
     && node.textContent.trim().length > 0;
 }
 
+function hasSessionTitle(row: Element) {
+  const title = row.children[1];
+  if (textLeaf(title)) return true;
+  // +--- MarqueeText 的内层随悬停移动。灰条与截图候选都绑定外框。 ---+
+  const leaf = title.firstElementChild;
+  return ['true', 'false'].includes(row.getAttribute('aria-selected'))
+    && title.childNodes.length === 1 && textLeaf(leaf)
+    && !title.matches('[role], [tabindex], [contenteditable]')
+    && !leaf.matches('[role], [tabindex], [contenteditable]');
+}
+
 function identifyTreeRow(row) {
   if (row?.tagName !== 'DIV' || row.getAttribute('role') !== 'treeitem') return null;
   const key = row.getAttribute('data-row-key') || '';
@@ -43,7 +54,7 @@ function identifyTreeRow(row) {
   if (key.startsWith('session:') && key.length > 'session:'.length
     && (directSpans(row, 4, 5)
       || (directSpans(row, 2) && row.children[0].childNodes.length === 0))
-    && textLeaf(row.children[1])) {
+    && hasSessionTitle(row)) {
     return { row, title: row.children[1], kind: 'session' };
   }
   return null;
@@ -103,7 +114,14 @@ function matchingRowFrom(target, region, view) {
   return identifyTreeRow(row);
 }
 
-function cardTitle(card: Element, kind, view) {
+function cardTitle(portal: Element, kind, view) {
+  let card = portal;
+  if (portal.tagName === 'SPAN') {
+    if (view.getComputedStyle(portal).display !== 'contents') return null;
+    if (portal.childElementCount !== 1 && !(portal.childElementCount === 2
+      && portal.firstElementChild.matches('span[data-hovercard-bridge][aria-hidden="true"]'))) return null;
+    card = portal.lastElementChild;
+  }
   if (card.tagName !== 'DIV' || card.childElementCount !== 1) return null;
   if (view.getComputedStyle(card).position !== 'fixed') return null;
   const content = card.firstElementChild;
@@ -351,7 +369,8 @@ export function mountSidebarRedaction(doc) {
   }) : null;
   observer?.observe(doc.documentElement, {
     subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['data-slot', 'data-row-key', 'role', 'aria-label', 'aria-selected', 'style', 'class', MARKER],
+    attributeFilter: ['data-slot', 'data-row-key', 'role', 'aria-label', 'aria-selected', 'style', 'class',
+      'tabindex', 'contenteditable', 'data-hovercard-bridge', 'aria-hidden', MARKER],
   });
 
   synchronize();

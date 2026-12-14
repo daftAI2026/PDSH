@@ -22,10 +22,10 @@
 - `system-wallpaper-acquisition.test.ts`: 双入口共用真实wiring与活动catalog串行批次、available或downloadable缺项、完整旧缓存也可发现未来roster、真实完成数与缓存保留；内部loading进度静默，错误/取消/销毁join真实结算。
 - `system-wallpaper-acquisition-editor.test.ts`: 生产Editor真实点击个人图后往返none/color/gradient，核背景ID、个人/系统唯一选中ARIA、四面板hidden/inert/label关系与DOM/Tabs/本地读取稳定；另验首开个人ID异步恢复；生命周期取消仍join真实I/O，无迟到Host媒体/通知；jsdom不冒充Desktop绘制。
 
-- `host-compatibility-assessment.test.ts`: 临时源码仓的只读触点/imports、原生几何与历史路径提示、遍历预算及敏感路径/CLI/导入副作用合同；始终未验证兼容，不联网、不启动宿主或原生助手。
+- `host-compatibility-assessment.test.ts`: 验证 Cordis 与 Typert 的宿主 peer。临时源码仓的只读触点/imports、原生几何与历史路径提示、遍历预算及敏感路径/CLI/导入副作用合同；始终未验证兼容，不联网、不启动宿主或原生助手。
 - `host-update-watch.test.ts`: 稳定版/RC SemVer 排序、alpha/nightly 忽略与固定基线；closed issue 去重、dry-run、API 失败闭锁和分页；不创建真实 issue。
 
-- `component-host.test.ts`: 生成唯一Config、root owner captureEnabled observer、配置不触发旧连接与Mac/Windows helper包内相对路径；新代码的单航班/结算另列专门合同，不冒充真实Loader或实机。
+- `component-host.test.ts`: 生成唯一Config、root owner captureEnabled observer、当前 Loader 的配置迁移与 Mac/Windows 助手包内相对路径；新代码的单航班/结算另列专门合同，不冒充真实Loader或实机。
 - `client-injection.test.ts`: Cordis 真注册器与 ReactDOM portal 加载唯一生成 Client；两入口只追加既有 Bundle 的 UI 注册。旧 ready Host 缺少截图字段时身份/标题照常而相机撤回，完整 snapshot 可恢复；另验平台/Remote provider、旧桥隔离与 namespace 生命周期，不冒充实机像素验收。
 - `client.test.ts`: 生成 Client 的八组合、取消、回滚及设置不重复支持入口。真实 ReactDOM root/portal 接入模块表；删除旧定位 hook 桩，保留外点 hook 桩。会话相机追加 utilities，不覆盖 corner。内存编译真实组合根，验证同 proxy 握手世代；两个 mutant 须失败。spy 不证明像素、Host 或 Desktop。
 - `header-camera.test.ts`: 真实 JSX 与侧栏归属合同。两列包装层变化后仍跟随实际收起属性。验证歧义恢复、点击重读、忙碌与卸载；聊天增删不扫描全局锚点。控件桩不证明 Desktop 排版。
@@ -38,7 +38,7 @@
 - `capture-notice.test.ts`: 官方 Toast 参数和默认生命周期委托、同文重显、旧完成围栏及 React 根回收；不另模拟宿主计时器。
 - `capture-material.test.ts`: 当前 macOS sidebar 配方、仅背景模糊与临时画布释放合同；不冒充原生窗口覆盖证明。
 - `capture-pixels.test.ts`: 宿主/显式 PNG 桥的能力、目标范围与关联 ID；预算/DPR/130% 缩放量化、冻结解码及取消/视口变化；固定 Main 错误和 Electron invoke 包装保持分类，未知通道不冒充、忙碌不误报端口；桩桥不是安装件能力证据。
-- `capture-privacy.test.ts`: 标题与截图身份独立；唯一识别后遮挡自有名牌/原生名称/头像，未知结构及账号编辑退让，属性按所有权归还并守候选比例。
+- `capture-privacy.test.ts`: 滚动标题复用稳定外框。标题与截图身份独立；唯一识别后遮挡自有名牌/原生名称/头像，未知结构及账号编辑退让，属性按所有权归还并守候选比例。
 - `capture-styles.test.ts`: 五列统一圆角色块、固定240px检查器与设置开关等高槽；检查器选中环安全边距与圆形拾色图标局部约束， 工作台Host token来源/实时几何消费及自有色谱28px白环及内层圆形隔离、浮层单一elevation描边；禁Codex主题、数值回退与宿主拾色器样式污染。
 - `capture-editor-keyboard.test.ts`: 背景面板Tab围栏跳过hidden/inert/CSS隐藏、disabled与负tabindex；不替代原生键盘验收。
 - `capture-view.test.ts`: 生产布局锁住标题下留白、图标顶沿与滑轨刻度。私密标题/私密身份使用双语短文案，编辑器独立关联标题。检测区域保留可访问名称与共享点击命令。标题遮罩独立于单一身份遮罩；无系统壁纸 adapter 时不伪造入口。
@@ -48,11 +48,11 @@
 - `model.test.ts`: 昵称、头像和旧字段投影验证。
 - `presentation.test.ts`: 视觉身份的唯一归属与卸载。未登录借用官方头像和身份行；收起及停用恢复原样。样式缺失、重复和错属拒绝覆盖。菜单、临时头像和登录恢复独立于配置写入。
 - `plugin-detail-typography.test.ts`: 自身大标题标记、版本胶囊不变、未知结构及外部接管合同。原生 CSS 的实际字形另在浏览器验收。
-- `search-entry.test.ts`: 两入口首轮挂载、邻接、折叠与卸载合同。标签取当前 Host 语言，图稿在 symbol 变化后重采。拒绝外部引用、重复 ID 与未知几何。
+- `search-entry.test.ts`: 两入口首轮挂载、邻接、窄栏独立裁切框与卸载合同。验证固定描边换算和混合描边退让。标签取当前 Host 语言，图稿在 symbol 变化后重采。拒绝外部引用、重复 ID 与未知几何。
 - `avatar-history.test.ts`: 基础/历史能力判别、MRU 纯合同与短数组穷举；缺失与损坏分开，验证两项预算、去重与输入不变。
 - `settings-card.test.ts`: 验历史与实际预览共用头像几何。正常头像读取只发布忙碌语义，不增提示行。React 字段写入、取消、冲突与焦点合同。旧 Host 保留基础头像写入和 picker；缺少旧定位 hook 时仍渲染设置且不写配置。历史独立就绪，能力切换拒绝迟到事务。迟到清除回调重验完整配置。真实 MutationObserver 驱动退出与登录恢复，不写配置。未登录禁用账号来源；默认 SVG 账号仍可选。来源标签归右侧操作组。
-- `sidebar-redaction.test.ts`: 普通/空白会话、搜索与 HoverCard 标记和恢复。
-- `native-style-probe.test.ts`: 原生控件与 Tooltip 的几何和动效采样。内联及 symbol 图稿在首轮读取；图稿撤回后清除密度。验证重采、合法零长度、节点重建与卸载恢复。
+- `sidebar-redaction.test.ts`: 普通与滚动标题、搜索与 HoverCard 标记和恢复。验证浮卡包装和指针桥，拒绝歧义行。
+- `native-style-probe.test.ts`: 原生控件与 Tooltip 的几何和动效采样。内联及 symbol 图稿在首轮读取；固定描边按显示宽度换算。图稿撤回后清除密度。验证重采、合法零长度、节点重建与卸载恢复。
 - `styles.test.ts`: 历史头像正圆、细边框与操作层级。CSS 锚点能力检测、有界回退及窗框安全区合同不代替实窗几何。视觉规则追溯上游 token；支持入口移出 Client 后不残留页脚样式。入口只合成根透明度；原生探针独占测量并隐藏绘制。验证来源文本间距和昵称留白，不抢焦点。
 - `title-toggle.test.ts`: Host 单路径切换及失败状态。
 - `client-runtime-fixture.ts`: 共享组合根内存加载器，功能边界显式设桩，不启动Host。
@@ -84,8 +84,8 @@
 
 - `host-acceptance.test.ts`: 集成 CLI 安全前置。核 owner、路径、凭据与候选身份。PNPM 来自同代 runtime 清单；失配须先拒绝。升级门守护官方访问策略与 Peer 装配，不伪造 Gateway 依赖。不启动 DSH。
 
-- `bundle-artifacts.test.ts`: 双语 README 与内部能力面的真实 tgz 闭包。核 Mac universal、Windows x64/asInvoker、执行位和字节。POSIX先改隔离文件模式，Windows改归档mode，确保坏权限样本真实变坏。拒绝子依赖、宽泛 files 与安装 hook，不执行安装。
-- `capture-defaults.test.ts`: 验证真实 Schemastery、官方表单克隆和 JSON 传输后的校验；旧空目录保留根 revision 围栏，自定义值、子域和卸载不越界。
+- `bundle-artifacts.test.ts`: 拒绝本地运行时协议与无界 peer。核双语 README 与内部能力面的真实 tgz 闭包。核 Mac universal、Windows x64/asInvoker、执行位和字节。POSIX先改隔离文件模式，Windows改归档mode，确保坏权限样本真实变坏。拒绝子依赖、宽泛 files 与安装 hook，不执行安装。
+- `capture-defaults.test.ts`: 验证真实 Schemastery、官方表单克隆和 JSON 传输后的校验；当前 Loader 就绪后，旧空目录保留根 revision 围栏，自定义值、子域和卸载不越界。
 
 - `window-capture-controller.test.ts`: 不限引擎版本的 Mac 零偏移与 Windows 客户区映射。UA 访问器抛错仍须保留候选。尺寸沿用真实画布原型访问器。拒绝未知平台、缺失、错尺寸、错比例与移动几何；照片保留手绘。不冒充实机证据。
 

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖根 manifest、基础壳/内部能力源码与固定官方 Generator/protocol。
+ * [INPUT]: 依赖根 manifest、基础壳与内部能力源码。构建期固定官方 Generator 与协议分析版本。
  * [OUTPUT]: 同源生成基础面、内部能力面及真实内部 manifest。不改生成 owner。
  * [POS]: 单 Bundle 的构建边界。内部包作用域只供反射与类型，不增加安装依赖。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -207,7 +207,7 @@ async function verifyProtocolReference(root: string): Promise<void> {
   const dependencyPath = join(root, 'node_modules/@deepseek-ai/dsh-typert-protocol/package.json')
   const installed = JSON.parse(await readFile(dependencyPath, 'utf8'))
   if (installed.name !== '@deepseek-ai/dsh-typert-protocol' || installed.version !== '0.2.0-rc.2') {
-    throw new Error('PDSH Host must resolve the exact official Typert protocol runtime dependency')
+    throw new Error('Typert generation requires the pinned official build protocol')
   }
   const protocolStat = await lstat(join(root, 'node_modules/@deepseek-ai/dsh-typert-protocol'))
   if (!protocolStat.isSymbolicLink() && !protocolStat.isDirectory()) throw new Error('official protocol package is not a regular package path')

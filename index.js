@@ -104,7 +104,7 @@ var CAPTURE_CONFIG_FIELDS = {
   fileNamePatternSource: z.union(["legacy", "custom", z.object({ defaultPattern: z.string().pattern(CAPTURE_FILE_NAME_PATTERN).required() })]).default("legacy").volatile()
 };
 async function normalizeLegacyCaptureExport(ctx, isDisposed = () => false) {
-  await ctx.root.loader.await();
+  await ctx.loader.await();
   if (isDisposed()) return;
   const section = ctx.settings.describe().find((view) => view.ns === ROOT_NAMESPACE);
   if (!section) return;

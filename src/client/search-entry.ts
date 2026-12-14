@@ -1,10 +1,10 @@
 /**
  * [INPUT]: 依赖当前 Host 搜索标签、实时原生图稿与样式，以及两项独立控制器。
- * [OUTPUT]: 提供拍摄时保留的帽子及右侧相机入口与局部焦点修复；线宽按原生坐标比例换算、整体合成透明度，未知几何退让，卸载还原搜索。
+ * [OUTPUT]: 帽子与相机在宽栏并排，在窄栏各占一框。跟随原生描边密度，卸载还原搜索。
  * [POS]: PDSH 版本相关 DOM 适配边界；非官方 child slot，与身份显示控制器相互独立。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
-import { matchNativeIconStroke } from './native-icon.ts';
+import { matchNativeIconStroke, readNativeStrokeRatio } from './native-icon.ts';
 
 // +--- 跟踪实际命中的CSS声明，不把主题颜色冻结为RGB ---+
 function colorReference(doc, element) {
@@ -58,7 +58,7 @@ function attribute(node, name, value) {
 }
 
 export function mountSearchEntry(doc: Document, { icon = null, searchLabel = (): string => '', label = (): string => '', state = () => ({ pressed: false, busy: false, disabled: false }), onActivate = () => {}, capture = null } = {}) {
-  let shell: HTMLElement | null = null, disposed = false, sampledElement = null, sampledKey = '', sampledColor = null;
+  let disposed = false, sampledElement = null, sampledKey = '', sampledColor = null;
   function makeControl(source, marker, readState, readLabel, activate, pressed = false) {
     const template = doc.createElement('template'); template.innerHTML = source;
     const svg = template.content.querySelector('svg');
@@ -68,7 +68,8 @@ export function mountSearchEntry(doc: Document, { icon = null, searchLabel = ():
     const button = doc.createElement('button'); button.type = 'button'; button.append(svg);
     const click = () => { if (button.isConnected && !button.hidden && !button.disabled && !disposed) activate(); };
     button.addEventListener('click', click);
-    return { button, svg, marker, readState, readLabel, pressed, click, wasBusy: false, pendingFocus: false };
+    const shell = doc.createElement('div'); shell.setAttribute('data-pdsh-entry-shell', '');
+    return { button, shell, svg, marker, readState, readLabel, pressed, click, wasBusy: false, pendingFocus: false };
   }
   const controls = [
     ...(icon ? [makeControl(icon, 'data-pdsh-search-entry', state, label, onActivate, true)] : []),
@@ -76,16 +77,16 @@ export function mountSearchEntry(doc: Document, { icon = null, searchLabel = ():
   ];
   controls[0]?.button.setAttribute('data-pdsh-entry-first', '');
   function detach() {
-    for (const control of controls) { control.pendingFocus = false; control.button.remove(); }
-    shell?.remove(); shell = null;
+    for (const control of controls) { control.pendingFocus = false; control.button.remove(); control.shell.remove(); }
   }
   function synchronize() {
     if (disposed || !controls.length) return;
     const native = locate(doc, searchLabel());
     if (!native) { detach(); return; }
     const nativeSvg = native.button.querySelector('svg'), size = doc.defaultView.getComputedStyle(nativeSvg);
-    if (!(Number.parseFloat(size.width) > 0 && Number.parseFloat(size.height) > 0)) { detach(); return; }
-    const strokes = controls.map(control => matchNativeIconStroke(nativeSvg, control.svg, size));
+    const ratio = readNativeStrokeRatio(nativeSvg, size);
+    if (ratio === null) { detach(); return; }
+    const strokes = controls.map(control => matchNativeIconStroke(ratio, control.svg, size));
     if (strokes.some(stroke => !stroke)) { detach(); return; }
     const chain = [];
     for (let node = native.button; node; node = node.parentElement) chain.push(`${node.getAttribute('class') ?? ''}|${node.style.color}`);
@@ -119,23 +120,17 @@ export function mountSearchEntry(doc: Document, { icon = null, searchLabel = ():
       }
       control.wasBusy = current.busy;
     }
-    if (native.wide) {
-      if (shell) { for (const { button } of controls) button.remove(); shell.remove(); shell = null; }
-      // +--- 从右向左校准帽子/相机；任一能力关闭时剩余入口独立邻接搜索 ---+
-      let anchor = native.anchor;
-      for (const { button } of [...controls].reverse()) {
-        if (button.parentElement !== native.parent || button.nextElementSibling !== anchor) native.parent.insertBefore(button, anchor);
-        anchor = button;
+    // +--- 窄栏原生框会裁切第二个按钮。两种布局都从搜索向前校准顺序。 ---+
+    let anchor = native.anchor;
+    for (const { button, shell } of [...controls].reverse()) {
+      if (native.wide) shell.remove();
+      else {
+        attribute(shell, 'class', native.search.className);
+        if (button.parentElement !== shell) shell.append(button);
       }
-    } else {
-      if (!shell) { shell = doc.createElement('div'); shell.setAttribute('data-pdsh-entry-shell', ''); }
-      attribute(shell, 'class', native.search.className);
-      let previous: Element | null = null;
-      for (const { button } of controls) {
-        if (button.parentElement !== shell || button.previousElementSibling !== previous) shell.insertBefore(button, previous ? previous.nextElementSibling : shell.firstElementChild);
-        previous = button;
-      }
-      if (shell.parentElement !== native.parent || shell.nextElementSibling !== native.anchor) native.parent.insertBefore(shell, native.anchor);
+      const node = native.wide ? button : shell;
+      if (node.parentElement !== native.parent || node.nextElementSibling !== anchor) native.parent.insertBefore(node, anchor);
+      anchor = node;
     }
   }
   const observer = new doc.defaultView.MutationObserver(records => {

@@ -41,7 +41,7 @@ https://github.com/daftAI2026/PDSH
 
 ## 环境与边界
 
-- 宿主基线为 **DeepSeek Harness Desktop 0.2.0-rc.2**，包含 **0.2.2-rc.1** 的接口与布局适配。新版 Desktop 行为、原生截图对位和 Windows 实机兼容须单独验收。支持 macOS 14+（Apple Silicon 和 Intel）与 Windows 10 1903+ x64。
+- 宿主基线为 **DeepSeek Harness Desktop 0.2.0-rc.2**，源码包含 **0.2.2-rc.3** 和 **0.3.0-rc.1 / rc.2** 的接口与侧栏适配，不代表已发布版本已支持这些宿主。新版 Desktop 行为、原生截图对位和 Windows 实机兼容须单独验收。支持 macOS 14+（Apple Silicon 和 Intel）与 Windows 10 1903+ x64。
 - 保存 PNG、JPEG 或 WebP，复制为 PNG。默认存入主目录下的 `Downloads`，可另选目录；重名自动编号，不覆盖文件。保存结果未知时，先检查目录，不要立即重试。
 - 文件名默认采用 `PDSH-{date}-{time}`。旧配置保留原值；点击“恢复默认”后跟随当前默认。这是可选入口，不是升级必做步骤。手动保存会记录为自定义，即使与旧默认字符串相同。
 - macOS 获取最多五张代表壁纸；Windows 选取最多五张已安装的默认与主题图片，不读取当前壁纸或联网下载。

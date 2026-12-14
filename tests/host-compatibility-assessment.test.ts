@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖真实 manifest、只读扫描 API 与隔离目录夹具。
+ * [INPUT]: 依赖真实 Cordis/Typert peer 声明、只读扫描 API 与隔离目录夹具。
  * [OUTPUT]: 验证只读清单、七类触点、重解析点拒绝和 CLI/导入无副作用。
  * [POS]: 宿主依赖盘点器的黑盒合同；只读合成 fixture，不访问 DSH、远端或用户 profile。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -17,9 +17,13 @@ import { assessHostCompatibility } from '../tools/assess-host-compatibility.ts';
 
 const TOOL = fileURLToPath(new URL('../tools/assess-host-compatibility.ts', import.meta.url));
 
-test('公开 peer 接受已验的 Cordis 两代，不宣称任意未来主版本兼容', () => {
+test('Cordis 与 Typert 由同一宿主提供；旧协议只用于构建和测试', () => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.peerDependencies['@deepseek-ai/cordis'], '~4.0.4 || ~4.1.0');
+  const protocol = '@deepseek-ai/dsh-typert-protocol';
+  assert.equal(manifest.dependencies[protocol], undefined);
+  assert.equal(manifest.devDependencies[protocol], '0.2.0-rc.2');
+  assert.equal(manifest.peerDependencies['@deepseek-ai/cordis'], '~4.0.4 || ~4.1.0 || ~4.2.0');
+  assert.match(manifest.peerDependencies[protocol], /0\.3\.0-rc\.1 \|\| 0\.3\.0-rc\.2$/);
 });
 
 function createDirectoryLink(target: string, linkPath: string): void {
