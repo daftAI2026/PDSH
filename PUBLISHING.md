@@ -203,6 +203,19 @@ Client 在基础版本回复后独立核对能力版本。
 2. 通过 `verify-host.ts` 在当前用户拥有的全新临时 profile 中运行目标 DSH 的实际 PluginManager、Typert Loader 和自带 PNPM。绑定被装版本、运行字节和来源摘要，检查单 root 行/Client、八组合功能设置、revision 写入与恢复、停用与重新启用。不得关闭 `blockExoticSubdeps`、替换解析器或伪造活动状态。此检查不拍摄像素，也不代替 Desktop UI。
 3. 实际 Desktop 验收独立记录：目标安装件的主题、入口、搜索展开/折叠、三个开关、截图覆盖/比例、重拍、复制、选目录/直接保存及取消/停用。旧版到新版的官方管理器升级也单独验证；实验重装不是升级证据。普通功能开关无需重启，替换包仅遵从宿主明确的加载/重启提示并保护未保存工作。
 
+## 0.5.24 发布决定：宿主协议不设版本上限
+
+`@deepseek-ai/cordis` 与 `@deepseek-ai/dsh-typert-protocol` 的宿主 peer 均为 `*`。
+保留 peer 名称，由同一宿主提供协议。移除版本范围，宿主不再按版本跳过 PDSH。
+这些范围来自 0.3 适配，并非最初设计。
+保留运行期能力握手、Typert 签名检查和失败退让。
+实际 API 破坏在运行暴露后修复。
+0.5.23 的 Typert peer 范围止于 0.3.0-rc.2。
+0.3.0-rc.3 判定该版不兼容，并在启动时跳过整个 Bundle。
+隔离 Host 0.3.0-rc.3 的首装、业务载入、八种功能组合、停用和重新启用通过。
+本次授权发布 main 与 v0.5.24，不创建 GitHub Release，不发布 npm。
+Desktop 操作、原生像素和 Windows 实机仍未验。
+
 ## 0.5.23 更新检查与手动恢复
 
 更新前按 Typert 实时描述符调用 `listBundles`。

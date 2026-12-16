@@ -60,9 +60,8 @@ export function validateBundleArtifacts(root: string): void {
     throw new Error('Typert must use the Host runtime and the pinned build protocol and schema');
   if (manifest.devDependencies?.['@deepseek-ai/dsh-typert-generator'] !== '0.2.0-rc.2') throw new Error('Typert generation must use the exact official rc.2 compiler');
   const peers = manifest.peerDependencies ?? {};
-  if (Object.keys(peers).length !== 2 || peers['@deepseek-ai/cordis'] !== '~4.0.4 || ~4.1.0 || ~4.2.0' ||
-      peers[protocol] !== '>=0.2.0-rc.2 <0.2.1 || >=0.2.1-rc.1 <0.2.2 || >=0.2.2-rc.1 <=0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2')
-    throw new Error('unsupported bundle Host peer declaration');
+  if (Object.keys(peers).length !== 2 || peers['@deepseek-ai/cordis'] !== '*' || peers[protocol] !== '*')
+    throw new Error('bundle Host peers must remain unbounded');
   for (const hook of ['preinstall', 'install', 'postinstall', 'prepare']) if (manifest.scripts?.[hook]) throw new Error(`bundle must not require ${hook} installation hook`);
   for (const file of ['index.js', 'client.js', 'client.js.map', 'lib/typert.host.js', 'lib/typert.host.d.ts', 'lib/typert.remote-client.js', 'lib/typert.remote-client.d.ts', 'native/window-capture', 'cordis.patch.yml', 'plugin-icon.svg', 'locale/*.json']) {
     if (!manifest.files?.includes(file)) throw new Error(`bundle archive membership missing ${file}`);

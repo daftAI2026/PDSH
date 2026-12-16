@@ -12,7 +12,7 @@
 遮挡侧栏标题、自定义昵称与头像，截取并打码编辑当前窗口。不提供会话隔离。
 <!-- pdsh:description:end -->
 
-DeepSeek Harness Desktop 插件 · **0.5.23 版本** · [`v0.5.23`](https://github.com/daftAI2026/PDSH/tree/v0.5.23)
+DeepSeek Harness Desktop 插件 · **0.5.24 版本** · [`v0.5.24`](https://github.com/daftAI2026/PDSH/tree/v0.5.24)
 
 支持 macOS 和 Windows，截图助手随插件提供，无需单独安装。
 
@@ -35,7 +35,7 @@ DeepSeek Harness Desktop 插件 · **0.5.23 版本** · [`v0.5.23`](https://gith
 https://github.com/daftAI2026/PDSH
 ```
 
-固定版本请选择 `v0.5.23`；已安装用户可在插件详情页确认升级。
+固定版本请选择 `v0.5.24`；已安装用户可在插件详情页确认升级。
 
 **Harness 0.3.0 升级提醒**：旧版未显示更新按钮时，用上方仓库地址在「添加插件」中原地更新，无需先卸载。若提示激活失败，先核对版本。版本已更新时，请保存工作并正常重启 Harness，不要重复安装。
 
@@ -43,7 +43,7 @@ https://github.com/daftAI2026/PDSH
 
 ## 环境与边界
 
-- 宿主基线为 **DeepSeek Harness Desktop 0.2.0-rc.2**，包含 **0.2.2-rc.3** 和 **0.3.0-rc.1 / rc.2** 的接口与侧栏适配。新版 Desktop 行为、原生截图对位和 Windows 实机兼容须单独验收。支持 macOS 14+（Apple Silicon 和 Intel）与 Windows 10 1903+ x64。
+- 宿主基线为 **DeepSeek Harness Desktop 0.2.0-rc.2**，包含 **0.2.2-rc.3** 和 **0.3.0-rc.1 / rc.2 / rc.3** 的接口与侧栏适配。宿主协议 peer 不设版本上限，不用版本号拦截加载。新版 Desktop 行为、原生截图对位和 Windows 实机兼容须单独验收。支持 macOS 14+（Apple Silicon 和 Intel）与 Windows 10 1903+ x64。
 - 保存 PNG、JPEG 或 WebP，复制为 PNG。默认存入主目录下的 `Downloads`，可另选目录；重名自动编号，不覆盖文件。保存结果未知时，先检查目录，不要立即重试。
 - 文件名默认采用 `PDSH-{date}-{time}`。旧配置保留原值；点击“恢复默认”后跟随当前默认。这是可选入口，不是升级必做步骤。手动保存会记录为自定义，即使与旧默认字符串相同。
 - macOS 获取最多五张代表壁纸；Windows 选取最多五张已安装的默认与主题图片，不读取当前壁纸或联网下载。

@@ -84,7 +84,7 @@
 
 - `host-acceptance.test.ts`: 集成 CLI 安全前置。核 owner、路径、凭据与候选身份。PNPM 来自同代 runtime 清单；失配须先拒绝。升级门守护官方访问策略与 Peer 装配，不伪造 Gateway 依赖。不启动 DSH。
 
-- `bundle-artifacts.test.ts`: 拒绝本地运行时协议与无界 peer。核双语 README 与内部能力面的真实 tgz 闭包。核 Mac universal、Windows x64/asInvoker、执行位和字节。POSIX先改隔离文件模式，Windows改归档mode，确保坏权限样本真实变坏。拒绝子依赖、宽泛 files 与安装 hook，不执行安装。
+- `bundle-artifacts.test.ts`: 拒绝本地运行时协议与有界宿主 peer。核双语 README 与内部能力面的真实 tgz 闭包。核 Mac universal、Windows x64/asInvoker、执行位和字节。POSIX先改隔离文件模式，Windows改归档mode，确保坏权限样本真实变坏。拒绝子依赖、宽泛 files 与安装 hook，不执行安装。
 - `capture-defaults.test.ts`: 验证真实 Schemastery、官方表单克隆和 JSON 传输后的校验；当前 Loader 就绪后，旧空目录保留根 revision 围栏，自定义值、子域和卸载不越界。
 
 - `window-capture-controller.test.ts`: 不限引擎版本的 Mac 零偏移与 Windows 客户区映射。UA 访问器抛错仍须保留候选。尺寸沿用真实画布原型访问器。拒绝未知平台、缺失、错尺寸、错比例与移动几何；照片保留手绘。不冒充实机证据。

@@ -17,13 +17,13 @@ import { assessHostCompatibility } from '../tools/assess-host-compatibility.ts';
 
 const TOOL = fileURLToPath(new URL('../tools/assess-host-compatibility.ts', import.meta.url));
 
-test('Cordis 与 Typert 由同一宿主提供；旧协议只用于构建和测试', () => {
+test('Cordis 与 Typert 由同一宿主提供；宿主 peer 不设版本边界', () => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   const protocol = '@deepseek-ai/dsh-typert-protocol';
   assert.equal(manifest.dependencies[protocol], undefined);
   assert.equal(manifest.devDependencies[protocol], '0.2.0-rc.2');
-  assert.equal(manifest.peerDependencies['@deepseek-ai/cordis'], '~4.0.4 || ~4.1.0 || ~4.2.0');
-  assert.match(manifest.peerDependencies[protocol], /0\.3\.0-rc\.1 \|\| 0\.3\.0-rc\.2$/);
+  assert.equal(manifest.peerDependencies['@deepseek-ai/cordis'], '*');
+  assert.equal(manifest.peerDependencies[protocol], '*');
 });
 
 function createDirectoryLink(target: string, linkPath: string): void {

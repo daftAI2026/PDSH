@@ -249,6 +249,19 @@ Source, archive, or isolated Host success does not prove Desktop behavior.
 2. Use `verify-host.ts` with the target DSH's actual PluginManager, Typert Loader, and bundled PNPM in a fresh temporary profile owned by the current user. Bind installed version, runtime bytes, and source digests. Check one root row/Client, eight feature combinations, revision writes and restoration, disable, and re-enable. Do not disable `blockExoticSubdeps`, replace the resolver, or fabricate active state. This gate takes no pixels and does not replace Desktop UI testing.
 3. Record actual Desktop acceptance separately: the target artifact's theme, entries, search expansion/collapse, three feature switches, capture coverage/scale, retake, copy, directory selection/direct save, cancellation, and disable. Verify official-manager upgrades separately; experimental reinstall is not upgrade evidence. Ordinary feature switches need no restart. Package replacement follows the Host's explicit load/restart result and preserves unsaved work.
 
+## 0.5.24 Release Decision: Unbounded Host Protocol Peers
+
+Set the `@deepseek-ai/cordis` and `@deepseek-ai/dsh-typert-protocol` host peers to `*`.
+Keep the peer names so the same Host supplies the protocols. Remove the version ranges so the Host no longer skips PDSH by version.
+These ranges came from the 0.3 adaptation, not the original design.
+Keep runtime capability handshakes, Typert signature checks, and failure fallback.
+Fix actual API breakage after a run exposes it.
+The 0.5.23 Typert peer range ended at 0.3.0-rc.2.
+0.3.0-rc.3 treated that version as incompatible and skipped the whole Bundle at startup.
+Isolated Host 0.3.0-rc.3 passed fresh installation, runtime loading, the eight feature combinations, disable, and re-enable.
+This release is authorized for main and v0.5.24 only. Do not create a GitHub Release or publish to npm.
+Desktop interaction, native pixels, and physical Windows testing remain unverified.
+
 ## 0.5.23 Update Checks and Manual Recovery
 
 Use the live Typert descriptor for `listBundles` before updating.

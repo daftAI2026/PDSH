@@ -20,7 +20,7 @@
 - 技术栈：TypeScript + React + Cordis + Typert。
 - 原生助手使用 Objective-C++ 和 Windows C++。
 - 宿主接口基线为 Desktop `0.2.0-rc.2`。
-- 源码含 `0.2.2-rc.3` 和 `0.3.0-rc.1/2` 适配。
+- 源码含 `0.2.2-rc.3` 和 `0.3.0-rc.1/2/3` 适配。
 - Desktop 与原生像素兼容须独立验收。
 - PDSH 是一个外置 Cordis Bundle，不是独立应用。
 - 保留一个 `pdsh` 根 Config 和一个根 Client。
@@ -215,6 +215,7 @@ Git 安装依赖这些已提交产物。不要分别手写它们。
 - Host/Client 面必须经官方 Typert generator 生成。
 - 构建期锁定协议与生成器。
 - 运行时由同一宿主提供 Cordis 与 Typert 协议 peer。
+- 宿主协议 peer 不设版本上限。宿主升级后的接口破坏由实际运行发现后修复。
 - 插件不安装旧协议副本覆盖宿主实现。
 - 每次操作先确认完整 accepted 配置和实现版本。
 - owner 仍在 LOADING 时，不把子服务永久锁为关闭。

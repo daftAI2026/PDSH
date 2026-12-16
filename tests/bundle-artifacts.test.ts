@@ -16,14 +16,16 @@ import { packWindowsArchive } from '../tools/pack-windows.ts';
 
 import { artifactFixture } from './bundle-fixture.ts';
 
-test('归档拒绝把旧 Typert 装到 Host 前面，也拒绝无界 peer', () => {
+test('归档拒绝把旧 Typert 装到 Host 前面，宿主 peer 保持无版本边界', () => {
   const h = artifactFixture(), protocol = '@deepseek-ai/dsh-typert-protocol';
   try {
     h.manifest.dependencies[protocol] = '0.2.0-rc.2'; h.save();
     assert.throws(() => validateBundleArtifacts(h.root), /Typert/);
     delete h.manifest.dependencies[protocol];
-    h.manifest.peerDependencies[protocol] = '*'; h.save();
+    h.manifest.peerDependencies[protocol] = '>=0.3.0-rc.1'; h.save();
     assert.throws(() => validateBundleArtifacts(h.root), /peer/);
+    h.manifest.peerDependencies[protocol] = '*'; h.save();
+    assert.doesNotThrow(() => validateBundleArtifacts(h.root));
   } finally { h.dispose(); }
 });
 
