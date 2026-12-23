@@ -273,7 +273,8 @@ async function main(): Promise<void> {
   assert.ok(isGithub || existsSync(installSource), `root tarball 不存在: ${installSource}`)
   const candidateRoot = candidateArg ? resolve(candidateArg) : fileURLToPath(new URL('.', import.meta.url))
   const candidate = JSON.parse(readFileSync(join(candidateRoot, 'package.json'), 'utf8'))
-  assert.ok(candidate.private === true && ['@daftai/pdsh', '@daftai/pdsh-rc'].includes(candidate.name), 'unsupported acceptance candidate identity')
+  assert.ok(['@daftai/pdsh', '@daftai/pdsh-rc'].includes(candidate.name), 'unsupported acceptance candidate identity')
+  assert.equal(candidate.private, candidate.name === '@daftai/pdsh-rc', 'stable acceptance candidate must be public; RC must remain private')
   const identity: AcceptanceIdentity = { name: candidate.name, entryId: candidate.name === '@daftai/pdsh-rc' ? 'pdsh-rc' : 'pdsh' }
   const ROOT_BUNDLE = identity.name
   const rootEntry = identity.entryId

@@ -1,8 +1,8 @@
 {
   "name": "@daftai/pdsh",
   "description": "DeepSeek Harness plugin for sidebar masking, display aliases, and local screenshot editing. No session isolation.",
-  "version": "0.5.24",
-  "private": true,
+  "version": "0.5.25",
+  "private": false,
   "type": "module",
   "main": "./index.js",
   "files": [
@@ -111,6 +111,9 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
     "@deepseek-ai/dsh-typert-protocol": "*"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "repository": {
     "type": "git",

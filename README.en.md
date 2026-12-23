@@ -12,7 +12,7 @@ English · [简体中文](README.md)
 Mask sidebar titles, customize display aliases, and capture and redact this window. No session isolation.
 <!-- pdsh:description:end -->
 
-DeepSeek Harness Desktop plugin · **Version 0.5.24** · [`v0.5.24`](https://github.com/daftAI2026/PDSH/tree/v0.5.24)
+DeepSeek Harness Desktop plugin · **Version 0.5.25** · [`v0.5.25`](https://github.com/daftAI2026/PDSH/tree/v0.5.25)
 
 Supports macOS and Windows. The screenshot helper ships with the plugin and needs no separate installation.
 
@@ -29,15 +29,21 @@ Supports macOS and Windows. The screenshot helper ships with the plugin and need
 
 ## Installation
 
-In Harness, open **Plugins → Add Plugin → GitHub repository URL** and enter:
+In Harness, open **Plugins → Add Plugin** and enter the npm package name:
+
+```text
+@daftai/pdsh
+```
+
+You can also enter the GitHub repository URL:
 
 ```text
 https://github.com/daftAI2026/PDSH
 ```
 
-Choose the fixed version `v0.5.24`. Existing users can confirm an upgrade on the plugin details page.
+Choose the fixed version `v0.5.25`, or `@daftai/pdsh@0.5.25` for npm. Existing users can confirm an upgrade on the plugin details page.
 
-**Harness 0.3.0:** If the old plugin has no update button, use the repository address above in **Add Plugin** without uninstalling first. If activation fails, check the installed version. If it has changed, save your work and restart Harness instead of installing again.
+**Harness 0.3.0:** If the old plugin has no update button, use the npm package name or repository address above in **Add Plugin** without uninstalling first. If activation fails, check the installed version. If it has changed, save your work and restart Harness instead of installing again.
 
 **Upgrade note:** Versions `0.3.2` and earlier need one normal load during their first upgrade. A running `0.5.0` installation does not support a no-restart upgrade. See [Upgrade Compatibility](PUBLISHING.en.md#upgrade-compatibility).
 

@@ -29,6 +29,18 @@ test('归档拒绝把旧 Typert 装到 Host 前面，宿主 peer 保持无版本
   } finally { h.dispose(); }
 });
 
+test('稳定包必须声明 npm 公开分发', () => {
+  const h = artifactFixture();
+  try {
+    h.manifest.private = true; h.save();
+    assert.throws(() => validateBundleArtifacts(h.root), /public npm/);
+    h.manifest.private = false; h.manifest.publishConfig.access = 'restricted'; h.save();
+    assert.throws(() => validateBundleArtifacts(h.root), /public npm/);
+    h.manifest.publishConfig.access = 'public'; h.save();
+    assert.doesNotThrow(() => validateBundleArtifacts(h.root));
+  } finally { h.dispose(); }
+});
+
 function canCreateFileSymlink(): boolean {
   const directory = mkdtempSync(join(tmpdir(), 'pdsh-symlink-capability-'));
   try {

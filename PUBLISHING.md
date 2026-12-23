@@ -8,11 +8,12 @@
 
 [English](PUBLISHING.en.md) · 简体中文 · [README](README.md)
 
-PDSH 通过 GitHub 仓库作为一个 Harness Bundle 安装。
-普通用户在官方插件页填写项目链接。
-管理器从默认分支安装。
+PDSH 通过 GitHub 仓库或 npm 包 `@daftai/pdsh` 作为一个 Harness Bundle 安装。
+普通用户在官方插件页填写项目链接或 npm 包名。
+GitHub 来源从默认分支安装，npm 来源安装 npm registry 的公开版本。
 用户不需 Git 命令、npm 账号或另装截图助手。
 稳定 tag 是插件内升级的版本锚点。
+npm 发布按版本另行明确授权。
 GitHub Release 默认关闭。
 “发版”只授权 main 与稳定 tag。
 只有另行明确授权才创建 GitHub Release。
@@ -88,6 +89,15 @@ Windows 构建工作区不视为私有目录。
 归档门独立验成员、字节、架构和模式。
 
 Windows helper 经 `native/windows/build.ps1` 在 Windows SDK/MSVC 上编译。`native-windows.yml` 运行真实 Windows 保存目录合同，上传短期 x64 构建物，不执行截图或自动发布。按构建提交核对 CI 与下载摘要，再将真实 PE 提交到 `native/windows/window-capture-x64.exe`。发布门校验 x64、控制台 PE 与 `asInvoker` manifest；缺失或伪造产物不得发包。编译、目录合同和 PE 检查都不是 Windows Desktop 实机验收。
+
+## npm 分发
+
+`@daftai/pdsh` 同时在 npm 官方 registry 公开。
+`package.json` 的 `private` 为 false，`publishConfig.access` 为 public。
+npm 包复用根 manifest、版本、文件清单和构建产物，不另建包身份。
+首次发布用 `npm publish <已验归档> --access public`。
+发布后从 registry 读回版本与完整性并安装核对。
+npm 渠道不改变插件配置地址、更新合同或验收门。
 
 ## 升级兼容
 
@@ -202,6 +212,16 @@ Client 在基础版本回复后独立核对能力版本。
 1. 运行 `pnpm install --frozen-lockfile`、`pnpm test`、`pnpm build` 和 `pnpm run bundle`。检查当前版本真实 tgz 的成员、字节、权限、版本与依赖许可，不复用旧包冒充当前结果。归档包含 manifest allowlist、package.json 和两份 README，不包含 node_modules、profile、凭据、日志或私有研究。
 2. 通过 `verify-host.ts` 在当前用户拥有的全新临时 profile 中运行目标 DSH 的实际 PluginManager、Typert Loader 和自带 PNPM。绑定被装版本、运行字节和来源摘要，检查单 root 行/Client、八组合功能设置、revision 写入与恢复、停用与重新启用。不得关闭 `blockExoticSubdeps`、替换解析器或伪造活动状态。此检查不拍摄像素，也不代替 Desktop UI。
 3. 实际 Desktop 验收独立记录：目标安装件的主题、入口、搜索展开/折叠、三个开关、截图覆盖/比例、重拍、复制、选目录/直接保存及取消/停用。旧版到新版的官方管理器升级也单独验证；实验重装不是升级证据。普通功能开关无需重启，替换包仅遵从宿主明确的加载/重启提示并保护未保存工作。
+
+## 0.5.25 发布决定：npm 公开分发
+
+用户明确授权将 `@daftai/pdsh` 发布到 npm 的 @daftai 组织。
+0.5.24 保留原 tag 与 Git 归档；npm 渠道从本版开始。
+根 manifest 的 `private` 设为 false，`publishConfig.access` 设为 public。
+本次只发布已验的 0.5.25 归档到 npm 官方 registry，不创建 GitHub Release。
+npm registry 回读版本与完整性，随后在同一版本上安装核对。
+隔离 Host 0.3.0-rc.5 的实际载入、设置写入、八组合与停用恢复通过。
+Desktop 操作、原生像素和 Windows 实机仍未验。
 
 ## 0.5.24 发布决定：宿主协议不设版本上限
 

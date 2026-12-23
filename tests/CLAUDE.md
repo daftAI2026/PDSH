@@ -66,7 +66,7 @@
 - `release-metadata.test.ts`: 双语 README 与 package/locale 文案同源。英文缺失或结构错误时拒绝全部写入，保留块外正文。另验 GitHub 集合与请求边界；不联网。
 - `release-push.test.ts`: 稳定 tag pre-push 发布门、同名 ref、不可改删旧 tag 与多记录 stdin 隔离；普通分支/RC 排除，假 pnpm 不触及真实远端。
 - `profile-loading.test.ts`: 隔离 profile 根包链接结构桩验证唯一 Host/Client/locale 解析与缺包负例；不冒充官方安装。
-- `source-layout.test.ts`: 手写 TypeScript 与宿主所需生成 JavaScript 的边界。
+- `source-layout.test.ts`: 手写 TypeScript 与宿主所需生成 JavaScript 的边界。根 manifest 声明 npm 公开分发。
 
 - `plugin-port.test.ts`: 请求级保存取消不卸载桥、下次请求可继续； 官方 rpc 仅发控制、Main 像素接收 nonce/重放/取消围栏和 Renderer 唯一 owner 归还。
 - `page-capture-main.test.ts`: 原 mainFrame 交付、同 URL reload、取消锁保留、独立可见视图及 DPR/PNG 声明拒绝、卸载监听归还；getter 异常不泄漏共享锁，重新装配仍串行，每次采样重新验证允许页面。
@@ -84,7 +84,7 @@
 
 - `host-acceptance.test.ts`: 集成 CLI 安全前置。核 owner、路径、凭据与候选身份。PNPM 来自同代 runtime 清单；失配须先拒绝。升级门守护官方访问策略与 Peer 装配，不伪造 Gateway 依赖。不启动 DSH。
 
-- `bundle-artifacts.test.ts`: 拒绝本地运行时协议与有界宿主 peer。核双语 README 与内部能力面的真实 tgz 闭包。核 Mac universal、Windows x64/asInvoker、执行位和字节。POSIX先改隔离文件模式，Windows改归档mode，确保坏权限样本真实变坏。拒绝子依赖、宽泛 files 与安装 hook，不执行安装。
+- `bundle-artifacts.test.ts`: 拒绝本地运行时协议与有界宿主 peer；稳定包必须声明 npm 公开分发。核双语 README 与内部能力面的真实 tgz 闭包。核 Mac universal、Windows x64/asInvoker、执行位和字节。POSIX先改隔离文件模式，Windows改归档mode，确保坏权限样本真实变坏。拒绝子依赖、宽泛 files 与安装 hook，不执行安装。
 - `capture-defaults.test.ts`: 验证真实 Schemastery、官方表单克隆和 JSON 传输后的校验；当前 Loader 就绪后，旧空目录保留根 revision 围栏，自定义值、子域和卸载不越界。
 
 - `window-capture-controller.test.ts`: 不限引擎版本的 Mac 零偏移与 Windows 客户区映射。UA 访问器抛错仍须保留候选。尺寸沿用真实画布原型访问器。拒绝未知平台、缺失、错尺寸、错比例与移动几何；照片保留手绘。不冒充实机证据。
@@ -134,7 +134,7 @@
 
 - `rc-identity.test.ts`: 真实保存适配器验证完整配置且不撤回取像； 以 esbuild 注入 stable/RC 名称验证根配置、locale、编辑偏好键与更新边界；实例化版本化 capture 业务闭包，以 Remote iterable 终态黑盒验证只读自身 accepted Settings、启停和迟挂载恢复，不启动 helper；不验证 Manager 共存或 Desktop UI。
 
-- `rc-packaging.test.ts`: 独立候选身份及白名单 staging。中英短详情随 meta.detail 保留，任意 Markdown 排除。核稳定源不变、权限与拒绝覆盖；不运行实机安装。
+- `rc-packaging.test.ts`: 独立候选身份及白名单 staging；公开稳定源可派生候选，RC 强制 private。中英短详情随 meta.detail 保留，任意 Markdown 排除。核稳定源不变、权限与拒绝覆盖；不运行实机安装。
 - `system-wallpaper-host-fixtures.ts`: 共用受控子进程、最小 JPEG 和 iterable 夹具。不作为真实原生目录或像素证据。
 - `system-wallpaper-runtime-windows.test.ts`: Windows CaptureRuntime 重读 roster、陈旧 hash ID 拒绝及静图路由合同。不读取系统目录或验收像素。
 - `system-wallpaper-host.test.ts`: Mac 与 Windows helper 路由、Windows五项hash roster接受/六项拒绝、固定错误码、预算、取消 close 及下载门合同。不执行真实 helper 或联网。
@@ -147,7 +147,7 @@
 
 - `system-wallpaper-stream-catalog.test.ts`: 动态ID活动目录0–5项、Windows x64五项流、重复/非法ID/名称C1与unavailable边界；fake operation不读取系统或联网。
 
-- `public-guides.test.ts`: 验证双语互链、同源版本和平台边界。两平台壁纸最多五项；Windows 不读当前壁纸、不联网。README 写产品事实并链接验收状态，PUBLISHING 保留未验门。另核 skill 同步、历史原文摘要及头像许可。不运行宿主或联网。
+- `public-guides.test.ts`: 验证双语互链、同源版本和平台边界。README 含 npm 安装入口与公开授权边界。两平台壁纸最多五项；Windows 不读当前壁纸、不联网。README 写产品事实并链接验收状态，PUBLISHING 保留未验门。另核 skill 同步、历史原文摘要及头像许可。不运行宿主或联网。
 
 - `plugin-icon-theme.test.ts`: 官方标签主色快照与单路径 SVG 生成合同。深色媒体查询由 Host color-scheme 驱动；不冒充浏览器主题验收。
 

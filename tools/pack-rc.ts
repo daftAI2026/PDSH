@@ -72,8 +72,8 @@ export function deriveRcIdentity(
   manifest: { name?: unknown; version?: unknown; private?: unknown },
   candidate: number | string,
 ): RcIdentity {
-  if (manifest.name !== STABLE_PACKAGE || manifest.private !== true) {
-    throw new Error('RC source must be the private stable @daftai/pdsh package');
+  if (manifest.name !== STABLE_PACKAGE) {
+    throw new Error('RC source must be the stable @daftai/pdsh package');
   }
   if (typeof manifest.version !== 'string' || !/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(manifest.version)) {
     throw new Error('RC source version must be a stable semantic version triplet');
@@ -238,7 +238,7 @@ async function deriveManifest(stageDir: string, identity: RcIdentity): Promise<v
   const manifest = parseJson(await readFile(path, 'utf8'), 'staged package.json');
   manifest.name = identity.packageName;
   manifest.version = identity.version;
-  if (manifest.private !== true) throw new Error('RC package must remain private');
+  manifest.private = true;
   await writeFile(path, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 

@@ -12,7 +12,7 @@
 遮挡侧栏标题、自定义昵称与头像，截取并打码编辑当前窗口。不提供会话隔离。
 <!-- pdsh:description:end -->
 
-DeepSeek Harness Desktop 插件 · **0.5.24 版本** · [`v0.5.24`](https://github.com/daftAI2026/PDSH/tree/v0.5.24)
+DeepSeek Harness Desktop 插件 · **0.5.25 版本** · [`v0.5.25`](https://github.com/daftAI2026/PDSH/tree/v0.5.25)
 
 支持 macOS 和 Windows，截图助手随插件提供，无需单独安装。
 
@@ -29,15 +29,21 @@ DeepSeek Harness Desktop 插件 · **0.5.24 版本** · [`v0.5.24`](https://gith
 
 ## 安装
 
-在 Harness **插件 → 添加插件 → GitHub 仓库地址**中填写：
+在 Harness **插件 → 添加插件**中填写 npm 包名：
+
+```text
+@daftai/pdsh
+```
+
+也可以填写 GitHub 仓库地址：
 
 ```text
 https://github.com/daftAI2026/PDSH
 ```
 
-固定版本请选择 `v0.5.24`；已安装用户可在插件详情页确认升级。
+固定版本请选择 `v0.5.25`；npm 固定版本可写 `@daftai/pdsh@0.5.25`。已安装用户可在插件详情页确认升级。
 
-**Harness 0.3.0 升级提醒**：旧版未显示更新按钮时，用上方仓库地址在「添加插件」中原地更新，无需先卸载。若提示激活失败，先核对版本。版本已更新时，请保存工作并正常重启 Harness，不要重复安装。
+**Harness 0.3.0 升级提醒**：旧版未显示更新按钮时，用上方 npm 包名或仓库地址在「添加插件」中原地更新，无需先卸载。若提示激活失败，先核对版本。版本已更新时，请保存工作并正常重启 Harness，不要重复安装。
 
 **旧版提醒**：`0.3.2` 及更早版本首次升级需正常加载一次；运行中的 `0.5.0` 不支持免重启升级。[兼容说明](PUBLISHING.md#升级兼容)。
 

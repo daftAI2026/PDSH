@@ -16,7 +16,7 @@
 - PDSH 指 Private DeepSeek Harness。
 - 公开名称为“DSH 私密模式”及“DSH Private Mode”。
 - 代码仓库为 `https://github.com/daftAI2026/PDSH`。
-- 稳定包名为 `@daftai/pdsh`。npm 发布保持关闭。
+- 稳定包名为 `@daftai/pdsh`。GitHub tag 与 npm 公开包是两条分发渠道。
 - 技术栈：TypeScript + React + Cordis + Typert。
 - 原生助手使用 Objective-C++ 和 Windows C++。
 - 宿主接口基线为 Desktop `0.2.0-rc.2`。
@@ -521,7 +521,9 @@ L2/L3 必须带固定 PROTOCOL 行。
 - stable tag 使用 `v<version>`，旧 tag 不改、不删。
 - 插件详情从稳定 tag 解析固定 SHA。
 - GitHub Release 默认关闭。
-- “发版”只授权 main 与稳定 tag。
+- “发版”只授权 main 与稳定 tag。npm 发布须另行明确授权。
+- npm 使用同一稳定身份、版本和已验归档；以 public access 发布。
+- npm 发布不替代 main、稳定 tag、隔离 Host 或 Desktop 验收。
 - 只有另行明确授权才创建 GitHub Release。
 - 公共简介与 Topics 由 `PUBLIC_METADATA` 声明。
 - 比对脚本不能证明产品描述真实。

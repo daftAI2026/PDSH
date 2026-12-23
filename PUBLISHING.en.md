@@ -8,15 +8,15 @@
 
 English · [简体中文](PUBLISHING.md) · [README](README.en.md)
 
-PDSH is installed from its GitHub repository as one Harness Bundle.
-Users enter the repository URL on the official Plugins page.
-The manager installs from the default branch.
+PDSH is installed from its GitHub repository or the npm package `@daftai/pdsh` as one Harness Bundle.
+Users enter the repository URL or npm package name on the official Plugins page.
+GitHub sources install from the default branch; npm sources install a public version from the npm registry.
 Users do not need Git commands, an npm account, or a separate screenshot helper.
 Stable tags anchor in-plugin updates.
+Publishing to npm requires separate explicit authorization for each release.
 GitHub Releases are disabled by default.
 A request to publish authorizes `main` and a stable tag only.
 Creating a GitHub Release requires separate explicit authorization.
-npm publishing remains disabled.
 
 [update-source.ts](src/client/update-source.ts) reads the GitHub tags API, not the releases API.
 [updater.ts](src/client/updater.ts) compares stable SemVer versions and installs the fixed SHA resolved from the selected tag.
@@ -113,6 +113,15 @@ Its tar implementation writes helper mode 0755 during packaging.
 The archive gate independently checks members, bytes, architecture, and mode.
 Windows stat does not establish POSIX permissions.
 No installation hook or runtime chmod repairs the package.
+
+## npm Distribution
+
+`@daftai/pdsh` is also public on the official npm registry.
+The root manifest sets `private` to false and `publishConfig.access` to public.
+The npm package reuses the root manifest, version, file list, and built artifacts; it is not a second package identity.
+Publish the validated archive with `npm publish <validated archive> --access public`.
+After publishing, read the registry version and integrity, then verify the installed copy.
+The npm channel does not change plugin config addresses, update contracts, or acceptance gates.
 
 ## Upgrade Compatibility
 
@@ -248,6 +257,16 @@ Source, archive, or isolated Host success does not prove Desktop behavior.
 1. Run `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, and `pnpm run bundle`. Check the current version's actual tgz members, bytes, permissions, version, and dependency licenses. Do not substitute an older package. Include only the manifest allowlist and npm's fixed package metadata and README files; exclude node_modules, profiles, credentials, logs, and private research.
 2. Use `verify-host.ts` with the target DSH's actual PluginManager, Typert Loader, and bundled PNPM in a fresh temporary profile owned by the current user. Bind installed version, runtime bytes, and source digests. Check one root row/Client, eight feature combinations, revision writes and restoration, disable, and re-enable. Do not disable `blockExoticSubdeps`, replace the resolver, or fabricate active state. This gate takes no pixels and does not replace Desktop UI testing.
 3. Record actual Desktop acceptance separately: the target artifact's theme, entries, search expansion/collapse, three feature switches, capture coverage/scale, retake, copy, directory selection/direct save, cancellation, and disable. Verify official-manager upgrades separately; experimental reinstall is not upgrade evidence. Ordinary feature switches need no restart. Package replacement follows the Host's explicit load/restart result and preserves unsaved work.
+
+## 0.5.25 Release Decision: Public npm Distribution
+
+The user explicitly authorized publishing `@daftai/pdsh` to the @daftai organization on npm.
+0.5.24 keeps its existing tag and Git archive; the npm channel starts with this version.
+The root manifest sets `private` to false and `publishConfig.access` to public.
+Publish only the validated 0.5.25 archive to the official npm registry. Do not create a GitHub Release.
+Read the registry version and integrity, then verify the installed copy of the same version.
+Isolated Host 0.3.0-rc.5 passed runtime loading, settings writes, the eight feature combinations, and disable/re-enable.
+Desktop interaction, native pixels, and physical Windows testing remain unverified.
 
 ## 0.5.24 Release Decision: Unbounded Host Protocol Peers
 

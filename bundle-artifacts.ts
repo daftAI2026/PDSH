@@ -46,7 +46,8 @@ export function validateBundleArtifacts(root: string): void {
   const rc = manifest.name === '@daftai/pdsh-rc';
   if (rc && !/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)-rc\.[1-9]\d*$/.test(manifest.version)) throw new Error('RC bundle requires a numbered candidate version');
   const entryId = rc ? 'pdsh-rc' : 'pdsh';
-  if (manifest.private !== true) throw new Error('bundle must remain private for GitHub distribution');
+  if (manifest.name === '@daftai/pdsh' && (manifest.private !== false || manifest.publishConfig?.access !== 'public'))
+    throw new Error('stable bundle must declare public npm distribution');
   if (manifest.bundledDependencies || manifest.bundleDependencies || manifest.files?.includes('components/')) throw new Error('bundle must not contain legacy component package topology');
   if (!Array.isArray(manifest.files) || manifest.files.length !== ARCHIVE_FILES.length || ARCHIVE_FILES.some(file => !manifest.files.includes(file))) throw new Error('bundle archive files must match the explicit single-package allowlist');
 

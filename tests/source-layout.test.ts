@@ -21,7 +21,8 @@ test('手写脚本保持 TypeScript；唯一 Host/Client 是生成产物，手�
 test('三个功能是源码模块，不是三个安装依赖或 Cordis 插件', () => {
   const manifest = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
   assert.equal(manifest.name, '@daftai/pdsh');
-  assert.equal(manifest.private, true);
+  assert.equal(manifest.private, false);
+  assert.deepEqual(manifest.publishConfig, { access: 'public' });
   assert.deepEqual(Object.keys(manifest.dependencies).filter(name => name.startsWith('@daftai/pdsh')), []);
   assert.equal(manifest.bundledDependencies, undefined);
   assert.equal(manifest.files.includes('components/'), false);

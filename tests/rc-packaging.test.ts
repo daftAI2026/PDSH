@@ -81,6 +81,7 @@ test('从稳定语义版本派生独立 RC 身份，只接受正整数候选号'
     baseVersion: '0.3.0', version: '0.3.0-rc.1', packageName: '@daftai/pdsh-rc', rootEntryId: 'pdsh-rc', candidate: 1,
   });
   assert.equal(deriveRcIdentity({ name: '@daftai/pdsh', version: '2.10.4', private: true }, '27').version, '2.10.4-rc.27');
+  assert.equal(deriveRcIdentity({ name: '@daftai/pdsh', version: '0.3.0', private: false }, 1).version, '0.3.0-rc.1');
   for (const candidate of [0, -1, 1.5, NaN, Infinity, '0', '-1', '01', '1.0', '1x', '9007199254740992', '']) {
     assert.throws(() => deriveRcIdentity({ name: '@daftai/pdsh', version: '0.3.0', private: true }, candidate), /candidate/i, String(candidate));
   }
@@ -89,7 +90,6 @@ test('从稳定语义版本派生独立 RC 身份，只接受正整数候选号'
     { name: '@daftai/pdsh', version: '0.3.0-beta.1', private: true },
     { name: '@daftai/pdsh', version: '01.3.0', private: true },
     { name: '@daftai/pdsh-rc', version: '0.3.0', private: true },
-    { name: '@daftai/pdsh', version: '0.3.0', private: false },
   ]) assert.throws(() => deriveRcIdentity(manifest, 1), /source|version|private|stable/i);
 });
 

@@ -137,6 +137,7 @@ test('README 安装段保留升级提醒，技术合同留在发布文档', asyn
   assert.match(installation, /0\.3\.2[^\n]*首次升级需正常加载一次/u);
   assert.match(installation, /0\.5\.0[^\n]*不支持免重启升级/u);
   assert.match(installation, /PUBLISHING\.md#升级兼容/u);
+  assert.match(installation, /@daftai\/pdsh/u);
   assert.doesNotMatch(installation, /\b(?:Config|Remote|payload)\b|业务壳|固定壳|旧壳|截图\/保存合同/u);
   const publishing = await read('PUBLISHING.md');
   assert.ok(publishing.includes('## 升级兼容\n'));
@@ -205,7 +206,7 @@ test('英文发布指南完整保留现行门，历史原文只指向权威归�
     assert.ok(english.includes('## ' + heading) || english.includes('### ' + heading), heading);
   }
   assert.match(english, /GitHub Releases are disabled by default/u);
-  assert.match(english, /npm publishing remains disabled/iu);
+  assert.match(english, /Publishing to npm requires separate explicit authorization/iu);
   assert.match(english, /fixed SHA/u);
   assert.match(english, /0\.5\.0[^\n]*v2 shell/u);
   assert.match(english, /user[\s\S]*click[\s\S]*upgrade/iu);
