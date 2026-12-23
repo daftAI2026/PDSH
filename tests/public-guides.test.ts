@@ -138,6 +138,8 @@ test('README 安装段保留升级提醒，技术合同留在发布文档', asyn
   assert.match(installation, /0\.5\.0[^\n]*不支持免重启升级/u);
   assert.match(installation, /PUBLISHING\.md#升级兼容/u);
   assert.match(installation, /@daftai\/pdsh/u);
+  assert.match(readme, /https:\/\/www\.npmjs\.com\/package\/@daftai\/pdsh/u);
+  assert.match(await read('README.en.md'), /https:\/\/www\.npmjs\.com\/package\/@daftai\/pdsh/u);
   assert.doesNotMatch(installation, /\b(?:Config|Remote|payload)\b|业务壳|固定壳|旧壳|截图\/保存合同/u);
   const publishing = await read('PUBLISHING.md');
   assert.ok(publishing.includes('## 升级兼容\n'));

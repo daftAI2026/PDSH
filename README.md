@@ -12,7 +12,7 @@
 遮挡侧栏标题、自定义昵称与头像，截取并打码编辑当前窗口。不提供会话隔离。
 <!-- pdsh:description:end -->
 
-DeepSeek Harness Desktop 插件 · **0.5.25 版本** · [`v0.5.25`](https://github.com/daftAI2026/PDSH/tree/v0.5.25)
+DeepSeek Harness Desktop 插件 · **0.5.25 版本** · [`v0.5.25`](https://github.com/daftAI2026/PDSH/tree/v0.5.25) · [npm](https://www.npmjs.com/package/@daftai/pdsh)
 
 支持 macOS 和 Windows，截图助手随插件提供，无需单独安装。
 

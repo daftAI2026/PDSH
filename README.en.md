@@ -12,7 +12,7 @@ English · [简体中文](README.md)
 Mask sidebar titles, customize display aliases, and capture and redact this window. No session isolation.
 <!-- pdsh:description:end -->
 
-DeepSeek Harness Desktop plugin · **Version 0.5.25** · [`v0.5.25`](https://github.com/daftAI2026/PDSH/tree/v0.5.25)
+DeepSeek Harness Desktop plugin · **Version 0.5.25** · [`v0.5.25`](https://github.com/daftAI2026/PDSH/tree/v0.5.25) · [npm](https://www.npmjs.com/package/@daftai/pdsh)
 
 Supports macOS and Windows. The screenshot helper ships with the plugin and needs no separate installation.
 
